@@ -199,6 +199,14 @@
 					'from' => 'M Y',
 					'to'   => 'Y-m-01'
 				) ),
+
+
+            // =========================
+            // NAMA KOTA (JOIN)
+            // =========================
+            Field::inst('gctxxmh_lahir.nama'),
+            Field::inst('gctxxmh_domisili.nama'),
+            Field::inst('gctxxmh_ktp.nama'),
 				
 			// ,
 			// Field::inst( 'v_hemxxmh_htsptth.pola_shift' ),
@@ -218,6 +226,31 @@
 		->leftJoin( 'holxxmd_2','holxxmd_2.id','=','hemjbmh.id_holxxmd_2' )
 		->leftJoin( 'hevgrmh','hevgrmh.id','=','hemjbmh.id_hevgrmh' )
 		->leftJoin( 'gtxpkmh','gtxpkmh.id','=','hemdcmh.id_gtxpkmh' )
+		
+        // =========================
+        // JOIN KOTA
+        // =========================
+        ->leftJoin(
+            'gctxxmh as gctxxmh_lahir',
+            'gctxxmh_lahir.id',
+            '=',
+            'hemxxmh.id_gctxxmh_lahir'
+        )
+
+        ->leftJoin(
+            'gctxxmh as gctxxmh_domisili',
+            'gctxxmh_domisili.id',
+            '=',
+            'hemdcmh.id_gctxxmh_domisili'
+        )
+
+        ->leftJoin(
+            'gctxxmh as gctxxmh_ktp',
+            'gctxxmh_ktp.id',
+            '=',
+            'hemdcmh.id_gctxxmh_ktp'
+        )
+
 		->where( 'hemjbmh.is_harian_lepas', 0)
 		->where( 'hemjbmh.is_non_karyawan', 0)
 		// ->leftJoin( 'v_hemxxmh_htsptth','v_hemxxmh_htsptth.id_hemxxmh','=','hemxxmh.id' )
