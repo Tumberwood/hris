@@ -640,6 +640,8 @@
 <script src="<?=$us_url_root?>usersc/helpers/hakaksescrud_hd_fn.js"></script>
 
 <?php require_once $abs_us_root . $us_url_root . 'usersc/applications/views/hemxxmh/fn/hemxxmh_fn.php'; ?>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
 <!-- BEGIN datatables here -->
 <script type="text/javascript">
@@ -2047,6 +2049,206 @@
 						include $abs_us_root.$us_url_root. 'usersc/helpers/button_fn_generate.php'; 
 					?>
 					// END breaking generate button
+
+
+{
+    text: '<span class="fa fa-file-excel-o">&nbsp;&nbsp;Excel Berwarna</span>',
+    className: 'btn btn-success',
+    name: 'btnExcelBerwarna',
+
+    action: async function () {
+
+        notifyLoadingJerapah();
+
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Data Karyawan');
+
+        const dt = $('#tblhemxxmh').DataTable();
+
+        // =========================
+        // MAPPING FIELD EDITOR
+        // URUTAN SESUAI #custom_hem
+        // =========================
+        const fields = [
+            ['hemxxmh.nama', 'Nama'],
+            ['hemxxmh.kode', 'NIK'],
+            ['hemxxmh.kode_finger', 'Kode Finger'],
+            ['hemdcmh.ktp_no', 'No KTP'],
+            ['hemdcmh.no_bpjs_tk', 'No BPJS TK'],
+            ['hemdcmh.no_bpjs_kes', 'No BPJS Kesehatan'],
+            ['hemjbmh.id_hovxxmh', 'Divisi'],
+            ['hemjbmh.id_hodxxmh', 'Department'],
+            ['hemjbmh.id_hobxxmh', 'Bagian'],
+            ['hemjbmh.id_hosxxmh', 'Unit Kerja'],
+            ['hemjbmh.id_hevgrmh', 'Grup Jabatan'],
+            ['hemjbmh.id_hevxxmh', 'Skala Upah'],
+            ['hemjbmh.id_hetxxmh', 'Jabatan'],
+            ['hemjbmh.id_heyxxmd', 'Sub Tipe'],
+            ['hemjbmh.id_heyxxmh', 'Tipe'],
+            ['hemjbmh.id_hesxxmh', 'Status'],
+            ['hemjbmh.id_holxxmd_2', 'Area Kerja'],
+            ['hemdcmh.id_gtxpkmh', 'PTKP'],
+            ['hemxxmh.perkawinan', 'Status Pernikahan'],
+            ['hemxxmh.jumlah_anak', 'Jumlah Anak'],
+            ['hemjbmh.tanggal_masuk', 'Tanggal Join'],
+            ['hemjbmh.tanggal_akhir_kontrak', 'Tanggal Akhir Kontrak'],
+            ['hemjbmh.grup_hk', 'Grup Hari Kerja'],
+            ['hemjbmh.jumlah_grup', '4 Grup'],
+            ['hemxxmh.is_pot_makan', 'Potong Makan'],
+            ['hemdcmh.is_npwp', 'NPWP'],
+            ['hemxxmh.is_tukar', 'Tukar Jadwal'],
+            ['hemdcmh.npwp_no', 'No NPWP'],
+            ['hemdcmh.npwp_alamat', 'Alamat NPWP'],
+            ['hemxxmh.gender', 'Gender'],
+            ['hemxxmh.no_rekening', 'No Rekening'],
+            ['hemxxmh.id_gctxxmh_lahir', 'Kota Lahir'],
+            ['hemxxmh.tanggal_lahir', 'Tanggal Lahir'],
+            ['hemdcmh.alamat', 'Alamat Domisili'],
+            ['hemdcmh.ktp_alamat', 'Alamat KTP'],
+            ['hemdcmh.id_gctxxmh_domisili', 'Kota Domisili'],
+            ['hemdcmh.id_gctxxmh_ktp', 'Kota KTP'],
+            ['hemdcmh.domisili_desa', 'Desa Domisili'],
+            ['hemdcmh.ktp_desa', 'Desa KTP'],
+            ['hemdcmh.domisili_kecamatan', 'Kecamatan Domisili'],
+            ['hemdcmh.ktp_kecamatan', 'Kecamatan KTP'],
+            ['hemxxmh.tanggal_mulai_bpjs_kes', 'Tanggal Mulai BPJS Kes'],
+            ['hemxxmh.tanggal_mulai_bpjs_tk', 'Tanggal Mulai BPJS TK'],
+            ['hemjbmh.is_harian_lepas', 'Harian Lepas'],
+            ['status_aktif', 'Status Aktif'],
+            ['hemjbmh.is_checkclock', 'Perlu Finger'],
+            ['hemxxmh.medical_leave', 'Medical Leave'],
+            ['hemxxmh.pendidikan', 'Pendidikan Terakhir'],
+            ['hemxxmh.jurusan', 'Jurusan'],
+            ['hemxxmh.agama', 'Agama'],
+            ['hemxxmh.email', 'Email'],
+            ['hemxxmh.no_hp', 'No HP'],
+            ['hemxxmh.id_files_foto', 'Foto'],
+            ['hemxxmh.keterangan', 'Keterangan']
+        ];
+
+        // =========================
+        // HEADER
+        // =========================
+        worksheet.addRow(fields.map(field => field[1]));
+
+        const header = worksheet.getRow(1);
+
+        header.eachCell(cell => {
+            cell.font = {
+                bold: true,
+                color: { argb: 'FFFFFFFF' }
+            };
+
+            cell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: { argb: 'FF4472C4' }
+            };
+
+            cell.alignment = {
+                horizontal: 'center',
+                vertical: 'middle',
+                wrapText: true
+            };
+
+            cell.border = {
+                top: { style: 'thin' },
+                left: { style: 'thin' },
+                bottom: { style: 'thin' },
+                right: { style: 'thin' }
+            };
+        });
+
+        header.height = 30;
+
+        // =========================
+        // DATA
+        // =========================
+        const rows = dt.rows({
+            search: 'applied',
+            order: 'applied'
+        }).data().toArray();
+
+        rows.forEach(row => {
+
+            const values = fields.map(([field]) => {
+
+                const value = field.split('.').reduce(
+                    (obj, key) => obj?.[key],
+                    row
+                );
+
+                return value ?? '';
+            });
+
+            const excelRow = worksheet.addRow(values);
+
+            excelRow.eachCell(cell => {
+                cell.border = {
+                    top: { style: 'thin' },
+                    left: { style: 'thin' },
+                    bottom: { style: 'thin' },
+                    right: { style: 'thin' }
+                };
+
+                cell.alignment = {
+                    vertical: 'middle'
+                };
+            });
+        });
+
+        // =========================
+        // COLUMN WIDTH
+        // =========================
+        worksheet.columns.forEach(column => {
+            let maxLength = 12;
+
+            column.eachCell({ includeEmpty: true }, cell => {
+                maxLength = Math.max(
+                    maxLength,
+                    String(cell.value ?? '').length
+                );
+            });
+
+            column.width = Math.min(maxLength + 3, 40);
+        });
+
+        // =========================
+        // FREEZE HEADER
+        // =========================
+        worksheet.views = [{
+            state: 'frozen',
+            ySplit: 1
+        }];
+
+        // =========================
+        // FILTER
+        // =========================
+        worksheet.autoFilter = {
+            from: 'A1',
+            to: worksheet.getRow(1).getCell(fields.length)._address
+        };
+
+        // =========================
+        // EXPORT
+        // =========================
+        const buffer = await workbook.xlsx.writeBuffer();
+
+        saveAs(
+            new Blob([buffer], {
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            }),
+            'Data_Karyawan.xlsx'
+        );
+
+        Swal.close();
+    }
+}
+
+
 				],
 				rowCallback: function( row, data, index ) {
 					if ( data.hemxxmh.is_active == 0 ) {
