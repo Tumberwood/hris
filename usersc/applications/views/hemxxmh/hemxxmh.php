@@ -2052,202 +2052,313 @@
 
 
 {
-    text: '<span class="fa fa-file-excel-o">&nbsp;&nbsp;Excel Berwarna</span>',
+    text: '<span class="fa fa-file-excel-o">&nbsp;&nbsp;Export Lengkap</span>',
     className: 'btn btn-success',
     name: 'btnExcelBerwarna',
 
     action: async function () {
 
-        notifyLoadingJerapah();
+        try {
 
-        await new Promise(resolve => requestAnimationFrame(resolve));
-        await new Promise(resolve => setTimeout(resolve, 50));
+            notifyLoadingJerapah();
 
-        const workbook = new ExcelJS.Workbook();
-        const worksheet = workbook.addWorksheet('Data Karyawan');
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            await new Promise(resolve => setTimeout(resolve, 50));
 
-        const dt = $('#tblhemxxmh').DataTable();
+            const workbook = new ExcelJS.Workbook();
+            const worksheet = workbook.addWorksheet('Data Karyawan');
 
-        // =========================
-        // MAPPING FIELD EDITOR
-        // URUTAN SESUAI #custom_hem
-        // =========================
-        const fields = [
-            ['hemxxmh.nama', 'Nama'],
-            ['hemxxmh.kode', 'NIK'],
-            ['hemxxmh.kode_finger', 'Kode Finger'],
-            ['hemdcmh.ktp_no', 'No KTP'],
-            ['hemdcmh.no_bpjs_tk', 'No BPJS TK'],
-            ['hemdcmh.no_bpjs_kes', 'No BPJS Kesehatan'],
-            ['hemjbmh.id_hovxxmh', 'Divisi'],
-            ['hemjbmh.id_hodxxmh', 'Department'],
-            ['hemjbmh.id_hobxxmh', 'Bagian'],
-            ['hemjbmh.id_hosxxmh', 'Unit Kerja'],
-            ['hemjbmh.id_hevgrmh', 'Grup Jabatan'],
-            ['hemjbmh.id_hevxxmh', 'Skala Upah'],
-            ['hemjbmh.id_hetxxmh', 'Jabatan'],
-            ['hemjbmh.id_heyxxmd', 'Sub Tipe'],
-            ['hemjbmh.id_heyxxmh', 'Tipe'],
-            ['hemjbmh.id_hesxxmh', 'Status'],
-            ['hemjbmh.id_holxxmd_2', 'Area Kerja'],
-            ['hemdcmh.id_gtxpkmh', 'PTKP'],
-            ['hemxxmh.perkawinan', 'Status Pernikahan'],
-            ['hemxxmh.jumlah_anak', 'Jumlah Anak'],
-            ['hemjbmh.tanggal_masuk', 'Tanggal Join'],
-            ['hemjbmh.tanggal_akhir_kontrak', 'Tanggal Akhir Kontrak'],
-            ['hemjbmh.grup_hk', 'Grup Hari Kerja'],
-            ['hemjbmh.jumlah_grup', '4 Grup'],
-            ['hemxxmh.is_pot_makan', 'Potong Makan'],
-            ['hemdcmh.is_npwp', 'NPWP'],
-            ['hemxxmh.is_tukar', 'Tukar Jadwal'],
-            ['hemdcmh.npwp_no', 'No NPWP'],
-            ['hemdcmh.npwp_alamat', 'Alamat NPWP'],
-            ['hemxxmh.gender', 'Gender'],
-            ['hemxxmh.no_rekening', 'No Rekening'],
-            ['hemxxmh.id_gctxxmh_lahir', 'Kota Lahir'],
-            ['hemxxmh.tanggal_lahir', 'Tanggal Lahir'],
-            ['hemdcmh.alamat', 'Alamat Domisili'],
-            ['hemdcmh.ktp_alamat', 'Alamat KTP'],
-            ['hemdcmh.id_gctxxmh_domisili', 'Kota Domisili'],
-            ['hemdcmh.id_gctxxmh_ktp', 'Kota KTP'],
-            ['hemdcmh.domisili_desa', 'Desa Domisili'],
-            ['hemdcmh.ktp_desa', 'Desa KTP'],
-            ['hemdcmh.domisili_kecamatan', 'Kecamatan Domisili'],
-            ['hemdcmh.ktp_kecamatan', 'Kecamatan KTP'],
-            ['hemxxmh.tanggal_mulai_bpjs_kes', 'Tanggal Mulai BPJS Kes'],
-            ['hemxxmh.tanggal_mulai_bpjs_tk', 'Tanggal Mulai BPJS TK'],
-            ['hemjbmh.is_harian_lepas', 'Harian Lepas'],
-            ['status_aktif', 'Status Aktif'],
-            ['hemjbmh.is_checkclock', 'Perlu Finger'],
-            ['hemxxmh.medical_leave', 'Medical Leave'],
-            ['hemxxmh.pendidikan', 'Pendidikan Terakhir'],
-            ['hemxxmh.jurusan', 'Jurusan'],
-            ['hemxxmh.agama', 'Agama'],
-            ['hemxxmh.email', 'Email'],
-            ['hemxxmh.no_hp', 'No HP'],
-            ['hemxxmh.id_files_foto', 'Foto'],
-            ['hemxxmh.keterangan', 'Keterangan']
-        ];
+            const dt = $('#tblhemxxmh').DataTable();
 
-        // =========================
-        // HEADER
-        // =========================
-        worksheet.addRow(fields.map(field => field[1]));
+            // =========================
+            // HELPER RENDER OPTION
+            // =========================
+            const renderOption = (value, options) => {
 
-        const header = worksheet.getRow(1);
+                if (value === null || value === undefined || value === '') {
+                    return '';
+                }
 
-        header.eachCell(cell => {
-            cell.font = {
-                bold: true,
-                color: { argb: 'FFFFFFFF' }
+                const key = String(value);
+
+                if (Object.prototype.hasOwnProperty.call(options, key)) {
+                    return options[key];
+                }
+
+                const numericKey = Number(value);
+
+                if (
+                    Number.isFinite(numericKey) &&
+                    Object.prototype.hasOwnProperty.call(options, String(numericKey))
+                ) {
+                    return options[String(numericKey)];
+                }
+
+                return value;
             };
 
-            cell.fill = {
-                type: 'pattern',
-                pattern: 'solid',
-                fgColor: { argb: 'FF4472C4' }
-            };
+            // =========================
+            // MAPPING FIELD EDITOR + JOIN
+            // Format: [field, label, options]
+            // =========================
+            const fields = [
+                ['hemxxmh.nama', 'Nama'],
+                ['hemxxmh.kode', 'NIK'],
+                ['hemxxmh.kode_finger', 'Kode Finger'],
+                ['hemdcmh.ktp_no', 'No KTP'],
+                ['hemdcmh.no_bpjs_tk', 'No BPJS TK'],
+                ['hemdcmh.no_bpjs_kes', 'No BPJS Kesehatan'],
 
-            cell.alignment = {
-                horizontal: 'center',
-                vertical: 'middle',
-                wrapText: true
-            };
+                ['hovxxmh.nama', 'Divisi'],
+                ['hodxxmh.nama', 'Department'],
+                ['hobxxmh.nama', 'Bagian'],
+                ['hosxxmh.nama', 'Unit Kerja'],
+                ['hevgrmh.nama', 'Grup Jabatan'],
+                ['hevxxmh.nama', 'Skala Upah'],
+                ['hetxxmh.nama', 'Jabatan'],
+                ['heyxxmd.nama', 'Sub Tipe'],
+                ['heyxxmh.nama', 'Tipe'],
+                ['hesxxmh.nama', 'Status'],
+                ['holxxmd_2.nama', 'Area Kerja'],
+                ['gtxpkmh.kode', 'PTKP'],
 
-            cell.border = {
-                top: { style: 'thin' },
-                left: { style: 'thin' },
-                bottom: { style: 'thin' },
-                right: { style: 'thin' }
-            };
-        });
+                ['hemxxmh.perkawinan', 'Status Pernikahan'],
+                ['hemxxmh.jumlah_anak', 'Jumlah Anak'],
 
-        header.height = 30;
+                ['hemjbmh.tanggal_masuk', 'Tanggal Join'],
+                ['hemjbmh.tanggal_akhir_kontrak', 'Tanggal Akhir Kontrak'],
 
-        // =========================
-        // DATA
-        // =========================
-        const rows = dt.rows({
-            search: 'applied',
-            order: 'applied'
-        }).data().toArray();
+                ['hemjbmh.grup_hk', 'Grup Hari Kerja', {
+                    '1': '5 HK',
+                    '2': '6 HK'
+                }],
 
-        rows.forEach(row => {
+                ['hemjbmh.jumlah_grup', '4 Grup', {
+                    '1': 'Tidak',
+                    '2': 'Ya'
+                }],
 
-            const values = fields.map(([field]) => {
+                ['hemxxmh.is_pot_makan', 'Potong Makan', {
+                    '1': 'Potong Makan',
+                    '0': 'Catering'
+                }],
 
-                const value = field.split('.').reduce(
-                    (obj, key) => obj?.[key],
-                    row
-                );
+                ['hemdcmh.is_npwp', 'NPWP', {
+                    '1': 'Ya',
+                    '0': 'Tidak'
+                }],
 
-                return value ?? '';
-            });
+                ['hemxxmh.is_tukar', 'Tukar Jadwal', {
+                    '1': 'Ya',
+                    '-9': 'Tidak'
+                }],
 
-            const excelRow = worksheet.addRow(values);
+                ['hemdcmh.npwp_no', 'No NPWP'],
+                ['hemdcmh.npwp_alamat', 'Alamat NPWP'],
 
-            excelRow.eachCell(cell => {
+                ['hemxxmh.gender', 'Gender'],
+                ['hemxxmh.no_rekening', 'No Rekening'],
+
+                // =========================
+                // KOTA (HASIL JOIN)
+                // =========================
+                ['gctxxmh_lahir.nama', 'Kota Lahir'],
+
+                ['hemxxmh.tanggal_lahir', 'Tanggal Lahir'],
+
+                ['hemdcmh.alamat', 'Alamat Domisili'],
+                ['hemdcmh.ktp_alamat', 'Alamat KTP'],
+
+                ['gctxxmh_domisili.nama', 'Kota Domisili'],
+                ['gctxxmh_ktp.nama', 'Kota KTP'],
+
+                ['hemdcmh.domisili_desa', 'Desa Domisili'],
+                ['hemdcmh.ktp_desa', 'Desa KTP'],
+                ['hemdcmh.domisili_kecamatan', 'Kecamatan Domisili'],
+                ['hemdcmh.ktp_kecamatan', 'Kecamatan KTP'],
+
+                ['hemxxmh.tanggal_mulai_bpjs_kes', 'Tanggal Mulai BPJS Kes'],
+                ['hemxxmh.tanggal_mulai_bpjs_tk', 'Tanggal Mulai BPJS TK'],
+
+                ['hemjbmh.is_harian_lepas', 'Harian Lepas', {
+                    '1': 'Ya',
+                    '0': 'Tidak'
+                }],
+
+                ['hemxxmh.is_active', 'Status Aktif', {
+                    '1': 'Aktif',
+                    '0': 'Non Aktif'
+                }],
+
+                ['hemjbmh.is_checkclock', 'Perlu Finger', {
+                    '1': 'Ya',
+                    '0': 'Tidak'
+                }],
+
+                ['hemxxmh.medical_leave', 'Medical Leave', {
+                    '1': 'Tidak',
+                    '0.75': '75%',
+                    '0.5': '50%',
+                    '0.25': '25%'
+                }],
+
+                ['hemxxmh.pendidikan', 'Pendidikan Terakhir'],
+                ['hemxxmh.jurusan', 'Jurusan'],
+                ['hemxxmh.agama', 'Agama'],
+                ['hemxxmh.email', 'Email'],
+                ['hemxxmh.no_hp', 'No HP'],
+                ['hemxxmh.id_files_foto', 'Foto'],
+                ['hemxxmh.keterangan', 'Keterangan']
+            ];
+
+            // =========================
+            // HEADER
+            // =========================
+            worksheet.addRow(fields.map(item => item[1]));
+
+            const header = worksheet.getRow(1);
+
+            header.eachCell(cell => {
+
+                cell.font = {
+                    bold: true,
+                    color: { argb: 'FFFFFFFF' }
+                };
+
+                cell.fill = {
+                    type: 'pattern',
+                    pattern: 'solid',
+                    fgColor: { argb: 'FF4472C4' }
+                };
+
+                cell.alignment = {
+                    horizontal: 'center',
+                    vertical: 'middle',
+                    wrapText: true
+                };
+
                 cell.border = {
                     top: { style: 'thin' },
                     left: { style: 'thin' },
                     bottom: { style: 'thin' },
                     right: { style: 'thin' }
                 };
-
-                cell.alignment = {
-                    vertical: 'middle'
-                };
-            });
-        });
-
-        // =========================
-        // COLUMN WIDTH
-        // =========================
-        worksheet.columns.forEach(column => {
-            let maxLength = 12;
-
-            column.eachCell({ includeEmpty: true }, cell => {
-                maxLength = Math.max(
-                    maxLength,
-                    String(cell.value ?? '').length
-                );
             });
 
-            column.width = Math.min(maxLength + 3, 40);
-        });
+            header.height = 30;
 
-        // =========================
-        // FREEZE HEADER
-        // =========================
-        worksheet.views = [{
-            state: 'frozen',
-            ySplit: 1
-        }];
+            // =========================
+            // DATA
+            // =========================
+            const rows = dt.rows({
+                search: 'applied',
+                order: 'applied'
+            }).data().toArray();
 
-        // =========================
-        // FILTER
-        // =========================
-        worksheet.autoFilter = {
-            from: 'A1',
-            to: worksheet.getRow(1).getCell(fields.length)._address
-        };
+            rows.forEach(row => {
 
-        // =========================
-        // EXPORT
-        // =========================
-        const buffer = await workbook.xlsx.writeBuffer();
+                const values = fields.map(([field, label, options]) => {
 
-        saveAs(
-            new Blob([buffer], {
-                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-            }),
-            'Data_Karyawan.xlsx'
-        );
+                    let value = field.split('.').reduce(
+                        (obj, key) => obj?.[key],
+                        row
+                    );
 
-        Swal.close();
+                    if (value === null || value === undefined) {
+                        return '';
+                    }
+
+                    // RENDER SELECT OPTION
+                    if (options) {
+                        value = renderOption(value, options);
+                    }
+
+                    // GANTI &amp; MENJADI &
+                    if (typeof value === 'string') {
+                        value = value.replace(/&amp;/gi, '&');
+                    }
+
+                    return value;
+                });
+
+                const excelRow = worksheet.addRow(values);
+
+                excelRow.eachCell(cell => {
+
+                    cell.border = {
+                        top: { style: 'thin' },
+                        left: { style: 'thin' },
+                        bottom: { style: 'thin' },
+                        right: { style: 'thin' }
+                    };
+
+                    cell.alignment = {
+                        vertical: 'middle'
+                    };
+                });
+            });
+
+            // =========================
+            // COLUMN WIDTH
+            // =========================
+            worksheet.columns.forEach(column => {
+
+                let maxLength = 12;
+
+                column.eachCell({ includeEmpty: true }, cell => {
+
+                    maxLength = Math.max(
+                        maxLength,
+                        String(cell.value ?? '').length
+                    );
+                });
+
+                column.width = Math.min(maxLength + 3, 40);
+            });
+
+            // =========================
+            // FREEZE HEADER
+            // =========================
+            worksheet.views = [{
+                state: 'frozen',
+                ySplit: 1
+            }];
+
+            // =========================
+            // FILTER
+            // =========================
+            worksheet.autoFilter = {
+                from: 'A1',
+                to: worksheet.getRow(1).getCell(fields.length)._address
+            };
+
+            // =========================
+            // EXPORT
+            // =========================
+            const buffer = await workbook.xlsx.writeBuffer();
+
+            saveAs(
+                new Blob([buffer], {
+                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                }),
+                'Data_Karyawan.xlsx'
+            );
+
+        } catch (error) {
+
+            console.error('Export Excel gagal:', error);
+
+            Swal.fire(
+                'Export Gagal',
+                'Terjadi kesalahan saat membuat file Excel.',
+                'error'
+            );
+
+        } finally {
+            Swal.close();
+        }
     }
 }
-
 
 				],
 				rowCallback: function( row, data, index ) {
