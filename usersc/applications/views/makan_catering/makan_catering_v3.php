@@ -130,6 +130,9 @@
 					<div class="table-responsive">
 						<table id="tblcetak_makan_d_pivot" class="table table-striped table-bordered table-hover nowrap" width="100%"></table>
 					</div>
+					<div class="table-responsive mt-3">
+						<table id="tblcatering_v3_footer" class="table table-striped table-bordered" width="100%"></table>
+					</div>
 
 					<table id="tblcetak_makan_d"
 
@@ -715,8 +718,10 @@
 
 			function renderCateringPivot(rows) {
 				var $pivot = $('#tblcetak_makan_d_pivot');
+				var $summary = $('#tblcatering_v3_footer');
 				if (!rows || rows.length === 0) {
 					$pivot.html('<tbody><tr><td class="text-center">Pilih periode untuk melihat data.</td></tr></tbody>');
+					$summary.empty();
 					return;
 				}
 
@@ -738,7 +743,8 @@
 
 				var html = '<thead><tr><th rowspan="2" class="text-center align-middle">Shift</th>'
 					+ '<th rowspan="2" class="text-center align-middle">Jenis Makan</th>'
-					+ '<th colspan="' + rows.length + '" class="text-center">Tanggal</th></tr><tr>';
+					+ '<th colspan="' + rows.length + '" class="text-center">Tanggal</th>'
+					+ '<th rowspan="2" class="text-center align-middle">Total Periode</th></tr><tr>';
 				rows.forEach(function(item) {
 					html += '<th class="text-center">' + esc(item.tanggal) + '</th>';
 				});
@@ -750,11 +756,15 @@
 						if (index === 0) {
 							html += '<th rowspan="' + categories.length + '" class="align-middle">' + sectionName + '</th>';
 						}
-						html += '<td title="' + esc(category.source) + '" data-toggle="tooltip" data-placement="top" data-container="body" style="cursor:help">' + category.label + '</td>';
+						html += '<td class="font-weight-bold" title="' + esc(category.source) + '" data-toggle="tooltip" data-placement="top" data-container="body" style="cursor:help">' + category.label + '</td>';
+						var periodTotal = 0;
 						rows.forEach(function(item) {
 							var field = totalSection ? 'total_' + category.key : prefix + '_' + category.key;
-							html += '<td class="text-right">' + fmt(item[field]) + '</td>';
+							var amount = Number(item[field]) || 0;
+							periodTotal += amount;
+							html += '<td class="text-right">' + fmt(amount) + '</td>';
 						});
+						html += '<td class="text-right font-weight-bold">' + fmt(periodTotal) + '</td>';
 						html += '</tr>';
 					});
 				};
@@ -764,12 +774,43 @@
 				addSection('Shift 3', 'shift3', false);
 				addSection('Total', '', true);
 				html += '<tr class="font-weight-bold"><th colspan="2">Grand Total</th>';
+				var grandTotalPeriod = 0;
 				rows.forEach(function(item) {
-					html += '<td class="text-right">' + fmt(item.grand_total) + '</td>';
+					var amount = Number(item.grand_total) || 0;
+					grandTotalPeriod += amount;
+					html += '<td class="text-right">' + fmt(amount) + '</td>';
 				});
-				html += '</tr></tbody>';
+				html += '<td class="text-right">' + fmt(grandTotalPeriod) + '</td></tr></tbody>';
 				$pivot.html(html);
 				$pivot.find('[data-toggle="tooltip"]').tooltip({ container: 'body' });
+
+				var biayaKategori = [
+					{ key: 'kary', label: 'Karyawan' },
+					{ key: 'staff', label: 'Staff' },
+					{ key: 'hl', label: 'HL Umum' },
+					{ key: 'non_kary', label: 'Non Karyawan' },
+					{ key: 'spv', label: 'Supervisor' },
+					{ key: 'koor', label: 'Koordinator' },
+					{ key: 'tamu', label: 'Tamu' }
+				];
+				var periodLabel = $('#periode_catering').text();
+				var summaryHtml = '<thead><tr><th colspan="3" class="bg-light">LAPORAN CATERING ' + esc(periodLabel) + '</th></tr>'
+					+ '<tr><th>Jenis Makan</th><th class="text-center">Jumlah x Harga</th><th class="text-right">Total</th></tr></thead><tbody>';
+				var grandCost = 0;
+				biayaKategori.forEach(function(category) {
+					var quantity = rows.reduce(function(sum, item) {
+						return sum + (Number(item['total_' + category.key]) || 0);
+					}, 0);
+					var unitPrice = Number(rows[0]['harga_catering_' + category.key]) || 0;
+					var amount = quantity * unitPrice;
+					grandCost += amount;
+					summaryHtml += '<tr><td class="font-weight-bold">' + category.label + '</td>'
+						+ '<td class="text-center">' + fmt(quantity) + ' x ' + fmt(unitPrice) + '</td>'
+						+ '<td class="text-right">Rp ' + fmt(amount) + '</td></tr>';
+				});
+				summaryHtml += '</tbody><tfoot><tr class="font-weight-bold"><td colspan="2">Total</td>'
+					+ '<td class="text-right">Rp ' + fmt(grandCost) + '</td></tr></tfoot>';
+				$summary.html(summaryHtml);
 			}
 
 			start_date = moment($('#start_date').val()).format('YYYY-MM-DD');
