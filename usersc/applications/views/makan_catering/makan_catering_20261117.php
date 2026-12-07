@@ -150,7 +150,7 @@
 
 
 
-								<th colspan="6" class="text-center">
+								<th colspan="7" class="text-center">
 
 									Shift 1
 
@@ -158,7 +158,7 @@
 
 
 
-								<th colspan="6" class="text-center">
+								<th colspan="7" class="text-center">
 
 									Shift 2
 
@@ -166,7 +166,7 @@
 
 
 
-								<th colspan="6" class="text-center">
+								<th colspan="7" class="text-center">
 
 									Shift 3
 
@@ -174,7 +174,7 @@
 
 
 
-								<th colspan="6" class="text-center">
+								<th colspan="7" class="text-center">
 
 									Total
 
@@ -227,6 +227,7 @@
 						<th class="text-center">Supervisor</th>
 
 						<th class="text-center">Koordinator</th>
+								<th class="text-center">Tamu</th>
 
 
 
@@ -261,6 +262,7 @@
 						<th class="text-center">Supervisor</th>
 
 						<th class="text-center">Koordinator</th>
+						<th class="text-center">Tamu</th>
 
 
 
@@ -295,6 +297,7 @@
 						<th class="text-center">Supervisor</th>
 
 						<th class="text-center">Koordinator</th>
+						<th class="text-center">Tamu</th>
 
 
 
@@ -329,6 +332,7 @@
 						<th class="text-center">Supervisor</th>
 
 						<th class="text-center">Koordinator</th>
+						<th class="text-center">Tamu</th>
 
 							</tr>
 
@@ -363,6 +367,7 @@
 		        <td class="text-center"><span id="sum_shift1_non_kary">0</span></td>
         <td class="text-center"><span id="sum_shift1_spv">0</span></td>
         <td class="text-center"><span id="sum_shift1_koor">0</span></td>
+		<td class="text-center"><span id="sum_shift1_tamu">0</span></td>
 
 
 
@@ -377,6 +382,7 @@
 		        <td class="text-center"><span id="sum_shift2_non_kary">0</span></td>
         <td class="text-center"><span id="sum_shift2_spv">0</span></td>
         <td class="text-center"><span id="sum_shift2_koor">0</span></td>
+		<td class="text-center"><span id="sum_shift2_tamu">0</span></td>
 
 
 
@@ -391,6 +397,7 @@
 		        <td class="text-center"><span id="sum_shift3_non_kary">0</span></td>
         <td class="text-center"><span id="sum_shift3_spv">0</span></td>
         <td class="text-center"><span id="sum_shift3_koor">0</span></td>
+		<td class="text-center"><span id="sum_shift3_tamu">0</span></td>
 
 
 
@@ -405,6 +412,7 @@
 		        <td class="text-center"><span id="sum_total_non_kary">0</span></td>
         <td class="text-center"><span id="sum_total_spv">0</span></td>
         <td class="text-center"><span id="sum_total_koor">0</span></td>
+		<td class="text-center"><span id="sum_total_tamu">0</span></td>
 
 
 
@@ -420,7 +428,7 @@
 
     <tr>
 
-        <td colspan="26" class="bg-light font-weight-bold">
+        <td colspan="30" class="bg-light font-weight-bold">
 
             <i class="fa fa-calculator mr-1"></i>
 
@@ -436,13 +444,13 @@
 
     <tr>
 
-        <td colspan="13" class="font-weight-bold">
+        <td colspan="15" class="font-weight-bold">
 
             Jumlah Makan Karyawan
 
         </td>
 
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="10" class="text-center font-weight-bold">
 
             <span id="footer_jumlah_karyawan">0</span>
 
@@ -464,13 +472,13 @@
 
     <tr>
 
-        <td colspan="13" class="font-weight-bold">
+        <td colspan="15" class="font-weight-bold">
 
             Jumlah Makan Staff
 
         </td>
 
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="10" class="text-center font-weight-bold">
 
             <span id="footer_jumlah_staff">0</span>
 
@@ -494,13 +502,13 @@
 
     <tr>
 
-        <td colspan="13" class="font-weight-bold">
+        <td colspan="15" class="font-weight-bold">
 
             Jumlah Makan HL
 
         </td>
 
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="10" class="text-center font-weight-bold">
 
             <span id="footer_jumlah_hl">0</span>
 
@@ -520,13 +528,13 @@
 
     <tr>
 
-        <td colspan="13" class="font-weight-bold">
+        <td colspan="15" class="font-weight-bold">
 
             Jumlah Makan Non Karyawan
 
         </td>
 
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="10" class="text-center font-weight-bold">
 
             <span id="footer_jumlah_non_kary">0</span>
 
@@ -546,8 +554,8 @@
 
     <!-- SUPERVISOR -->
     <tr>
-        <td colspan="13" class="font-weight-bold">Jumlah Makan Supervisor</td>
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="15" class="font-weight-bold">Jumlah Makan Supervisor</td>
+        <td colspan="10" class="text-center font-weight-bold">
             <span id="footer_jumlah_spv">0</span>
             x <span id="footer_harga_catering_spv">0</span>
         </td>
@@ -558,8 +566,8 @@
 
     <!-- KOORDINATOR -->
     <tr>
-        <td colspan="13" class="font-weight-bold">Jumlah Makan Koordinator</td>
-        <td colspan="8" class="text-center font-weight-bold">
+        <td colspan="15" class="font-weight-bold">Jumlah Makan Koordinator</td>
+        <td colspan="10" class="text-center font-weight-bold">
             <span id="footer_jumlah_koor">0</span>
             x <span id="footer_harga_catering_koor">0</span>
         </td>
@@ -568,11 +576,22 @@
         </td>
     </tr>
 
+    <tr>
+        <td colspan="15" class="font-weight-bold">Jumlah Makan Tamu</td>
+        <td colspan="10" class="text-center font-weight-bold">
+            <span id="footer_jumlah_tamu">0</span>
+            x <span id="footer_harga_catering_tamu">0</span>
+        </td>
+        <td colspan="5" class="text-right font-weight-bold">
+            Rp <span id="footer_harga_tamu">0</span>
+        </td>
+    </tr>
+
     <!-- GRAND TOTAL HARGA -->
 
     <tr>
 
-        <td colspan="22" class="font-weight-bold">Total</td>
+        <td colspan="25" class="font-weight-bold">Total</td>
 
         <td colspan="5" class="text-right font-weight-bold">
 
@@ -655,6 +674,41 @@
 
 
 		$(document).ready(function() {
+			var headerPerShift = [
+				'Jumlah karyawan dari jadwal makan yang sudah memiliki jam makan. Data Staff tidak ikut dihitung di sini.',
+				'Jumlah Staff dari jadwal makan yang sudah memiliki jam makan.',
+				'Jumlah HL Umum dari ceklok makan HL Umum, ditambah jumlah yang diinput manual. Ceklok dihitung satu kali per orang dan dikelompokkan menurut jam makan.',
+				'Jumlah non-karyawan dari ceklok dengan keterangan makan. Setiap orang dihitung satu kali dan dikelompokkan menurut jam ceklok.',
+				'Jumlah Supervisor yang diinput untuk shift ini di data catering.',
+				'Jumlah Koordinator yang diinput untuk shift ini di data catering.'
+			];
+			var headerSumber = headerPerShift.concat(headerPerShift, headerPerShift, [
+				'Total karyawan dari jadwal makan Shift 1, 2, dan 3. Hanya yang sudah memiliki jam makan; Staff dihitung terpisah.',
+				'Total Staff dari jadwal makan Shift 1, 2, dan 3 yang sudah memiliki jam makan.',
+				'Total HL Umum dari ceklok makan HL Umum dan input manual untuk Shift 1, 2, dan 3.',
+				'Total non-karyawan dari ceklok makan pada Shift 1, 2, dan 3.',
+				'Total Supervisor yang diinput untuk Shift 1, 2, dan 3.',
+				'Total Koordinator yang diinput untuk Shift 1, 2, dan 3.'
+			]);
+			headerSumber.splice(6, 0, 'Jumlah tamu dari kupon makan yang aktif. Karena kupon tidak mencatat shift, semua tamu saat ini masuk Shift 1.');
+			headerSumber.splice(13, 0, 'Jumlah tamu Shift 2 saat ini 0. Kupon makan tidak mencatat shift, jadi tamu dialokasikan ke Shift 1.');
+			headerSumber.splice(20, 0, 'Jumlah tamu Shift 3 saat ini 0. Kupon makan tidak mencatat shift, jadi tamu dialokasikan ke Shift 1.');
+			headerSumber.push('Total tamu dari kupon makan aktif. Semua tamu saat ini dialokasikan ke Shift 1.');
+			var headerGrupSumber = [
+				'Tanggal rekap mengikuti tanggal jadwal makan. Data ceklok dan input manual dicocokkan ke tanggal ini.',
+				'Jumlah makan Shift 1 dari jadwal, ceklok, dan input manual. Semua tamu juga masuk ke shift ini.',
+				'Jumlah makan Shift 2 dari jadwal, ceklok, dan input manual. Tamu bernilai 0 karena kupon tidak mencatat shift.',
+				'Jumlah makan Shift 3 dari jadwal, ceklok, dan input manual. Tamu bernilai 0 karena kupon tidak mencatat shift.',
+				'Jumlah tiap kategori dari Shift 1 + Shift 2 + Shift 3.',
+				'Jumlah seluruh kategori makan, termasuk tamu.'
+			];
+			$('#tblcetak_makan_d thead tr:first th').each(function(index) {
+				$(this).attr({'title': headerGrupSumber[index], 'data-toggle': 'tooltip', 'data-placement': 'top', 'data-container': 'body'}).css('cursor', 'help');
+			});
+			$('#tblcetak_makan_d thead tr:eq(1) th').each(function(index) {
+				$(this).attr({'title': headerSumber[index], 'data-toggle': 'tooltip', 'data-placement': 'top', 'data-container': 'body'}).css('cursor', 'help');
+			});
+			$('[data-toggle="tooltip"]').tooltip();
 
 			start_date = moment($('#start_date').val()).format('YYYY-MM-DD');
 
@@ -1454,6 +1508,7 @@
                         className: "text-center",
                         render: function(data) { return data ?? 0; }
                     },
+                    { data: "shift1_tamu", className: "text-center", render: function(data) { return data ?? 0; } },
 
 
 
@@ -1529,6 +1584,7 @@
                         className: "text-center",
                         render: function(data) { return data ?? 0; }
                     },
+                    { data: "shift2_tamu", className: "text-center", render: function(data) { return data ?? 0; } },
 
 
 
@@ -1604,6 +1660,7 @@
                         className: "text-center",
                         render: function(data) { return data ?? 0; }
                     },
+                    { data: "shift3_tamu", className: "text-center", render: function(data) { return data ?? 0; } },
 
 
 
@@ -1669,14 +1726,15 @@
 
                     {
                         data: "total_spv",
-                        className: "text-center",
+                        className: "text-center font-weight-bold",
                         render: function(data) { return data ?? 0; }
                     },
                     {
                         data: "total_koor",
-                        className: "text-center",
+                        className: "text-center font-weight-bold",
                         render: function(data) { return data ?? 0; }
                     },
+                    { data: "total_tamu", className: "text-center font-weight-bold", render: function(data) { return data ?? 0; } },
 
 
 
@@ -1805,6 +1863,7 @@ footerCallback: function (row, data, start, end, display) {
     var harga_non_kary = 5500;
     var harga_spv = 5500;
     var harga_koor = 5500;
+    var harga_tamu = 5500;
 
 
     if (rows.length > 0) {
@@ -1817,6 +1876,7 @@ footerCallback: function (row, data, start, end, display) {
         harga_non_kary = toNumber(rows[0].harga_catering_non_kary);
         harga_spv = toNumber(rows[0].harga_catering_spv);
         harga_koor = toNumber(rows[0].harga_catering_koor);
+        harga_tamu = toNumber(rows[0].harga_catering_tamu);
 
     }
 
@@ -1836,6 +1896,7 @@ footerCallback: function (row, data, start, end, display) {
 	    var shift1_non_kary = 0;
     var shift1_spv = 0;
     var shift1_koor = 0;
+    var shift1_tamu = 0;
 
 
 
@@ -1847,6 +1908,7 @@ footerCallback: function (row, data, start, end, display) {
 	    var shift2_non_kary = 0;
     var shift2_spv = 0;
     var shift2_koor = 0;
+    var shift2_tamu = 0;
 
 
 
@@ -1858,6 +1920,7 @@ footerCallback: function (row, data, start, end, display) {
 	    var shift3_non_kary = 0;
     var shift3_spv = 0;
     var shift3_koor = 0;
+    var shift3_tamu = 0;
 
 
 
@@ -1869,6 +1932,7 @@ footerCallback: function (row, data, start, end, display) {
 	    var total_non_kary = 0;
     var total_spv = 0;
     var total_koor = 0;
+    var total_tamu = 0;
 
     var grand_total = 0;
 
@@ -1890,6 +1954,7 @@ footerCallback: function (row, data, start, end, display) {
 		        shift1_non_kary += toNumber(item.shift1_non_kary);
         shift1_spv += toNumber(item.shift1_spv);
         shift1_koor += toNumber(item.shift1_koor);
+        shift1_tamu += toNumber(item.shift1_tamu);
 
 
 
@@ -1901,6 +1966,7 @@ footerCallback: function (row, data, start, end, display) {
 		        shift2_non_kary += toNumber(item.shift2_non_kary);
         shift2_spv += toNumber(item.shift2_spv);
         shift2_koor += toNumber(item.shift2_koor);
+        shift2_tamu += toNumber(item.shift2_tamu);
 
 
 
@@ -1912,6 +1978,7 @@ footerCallback: function (row, data, start, end, display) {
 		        shift3_non_kary += toNumber(item.shift3_non_kary);
         shift3_spv += toNumber(item.shift3_spv);
         shift3_koor += toNumber(item.shift3_koor);
+        shift3_tamu += toNumber(item.shift3_tamu);
 
 
 
@@ -1923,6 +1990,7 @@ footerCallback: function (row, data, start, end, display) {
 		        total_non_kary += toNumber(item.total_non_kary);
         total_spv += toNumber(item.total_spv);
         total_koor += toNumber(item.total_koor);
+        total_tamu += toNumber(item.total_tamu);
 
 
 
@@ -1946,6 +2014,7 @@ footerCallback: function (row, data, start, end, display) {
     var total_harga_non_kary = total_non_kary * harga_non_kary;
     var total_harga_spv = total_spv * harga_spv;
     var total_harga_koor = total_koor * harga_koor;
+    var total_harga_tamu = total_tamu * harga_tamu;
 
 
 
@@ -1958,7 +2027,8 @@ footerCallback: function (row, data, start, end, display) {
         total_harga_hl +
         total_harga_non_kary +
         total_harga_spv +
-        total_harga_koor;
+        total_harga_koor +
+        total_harga_tamu;
 
 
 
@@ -1994,6 +2064,7 @@ footerCallback: function (row, data, start, end, display) {
 	    $('#sum_shift1_non_kary').text(formatNumber(shift1_non_kary));
     $('#sum_shift1_spv').text(formatNumber(shift1_spv));
     $('#sum_shift1_koor').text(formatNumber(shift1_koor));
+    $('#sum_shift1_tamu').text(formatNumber(shift1_tamu));
 
 
 
@@ -2011,6 +2082,7 @@ footerCallback: function (row, data, start, end, display) {
 	    $('#sum_shift2_non_kary').text(formatNumber(shift2_non_kary));
     $('#sum_shift2_spv').text(formatNumber(shift2_spv));
     $('#sum_shift2_koor').text(formatNumber(shift2_koor));
+    $('#sum_shift2_tamu').text(formatNumber(shift2_tamu));
 
 
 
@@ -2028,6 +2100,7 @@ footerCallback: function (row, data, start, end, display) {
 	    $('#sum_shift3_non_kary').text(formatNumber(shift3_non_kary));
     $('#sum_shift3_spv').text(formatNumber(shift3_spv));
     $('#sum_shift3_koor').text(formatNumber(shift3_koor));
+    $('#sum_shift3_tamu').text(formatNumber(shift3_tamu));
 
 
 
@@ -2045,6 +2118,7 @@ footerCallback: function (row, data, start, end, display) {
 	    $('#sum_total_non_kary').text(formatNumber(total_non_kary));
     $('#sum_total_spv').text(formatNumber(total_spv));
     $('#sum_total_koor').text(formatNumber(total_koor));
+    $('#sum_total_tamu').text(formatNumber(total_tamu));
 
 
 
@@ -2103,6 +2177,9 @@ footerCallback: function (row, data, start, end, display) {
     $('#footer_jumlah_koor').text(formatNumber(total_koor));
     $('#footer_harga_catering_koor').text(formatNumber(harga_koor));
     $('#footer_harga_koor').text(formatNumber(total_harga_koor));
+    $('#footer_jumlah_tamu').text(formatNumber(total_tamu));
+    $('#footer_harga_catering_tamu').text(formatNumber(harga_tamu));
+    $('#footer_harga_tamu').text(formatNumber(total_harga_tamu));
 
 
 

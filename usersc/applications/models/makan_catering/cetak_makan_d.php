@@ -47,6 +47,7 @@
 						5500 AS harga_catering_non_kary,
 						5500 AS harga_catering_spv,
 						5500 AS harga_catering_koor,
+						5500 AS harga_catering_tamu,
 
 						/* =========================
 						SHIFT 1
@@ -71,6 +72,7 @@
 						MAX(IFNULL(nk.nk_shift1, 0)) AS shift1_non_kary,
 						MAX(IFNULL(sk.spv_shift1, 0)) AS shift1_spv,
 						MAX(IFNULL(sk.koor_shift1, 0)) AS shift1_koor,
+						MAX(IFNULL(tamu_h.tamu_shift1, 0)) AS shift1_tamu,
 
 						/* =========================
 						SHIFT 2
@@ -95,6 +97,7 @@
 						MAX(IFNULL(nk.nk_shift2, 0)) AS shift2_non_kary,
 						MAX(IFNULL(sk.spv_shift2, 0)) AS shift2_spv,
 						MAX(IFNULL(sk.koor_shift2, 0)) AS shift2_koor,
+						0 AS shift2_tamu,
 
 						/* =========================
 						SHIFT 3
@@ -119,6 +122,7 @@
 						MAX(IFNULL(nk.nk_shift3, 0)) AS shift3_non_kary,
 						MAX(IFNULL(sk.spv_shift3, 0)) AS shift3_spv,
 						MAX(IFNULL(sk.koor_shift3, 0)) AS shift3_koor,
+						0 AS shift3_tamu,
 
 						/* =========================
 						TOTAL KARYAWAN
@@ -176,6 +180,8 @@
 							+ IFNULL(sk.koor_shift3, 0)
 						) AS total_koor,
 
+						MAX(IFNULL(tamu_h.tamu_shift1, 0)) AS total_tamu,
+
 						/* =========================
 						GRAND TOTAL
 						========================= */
@@ -206,7 +212,13 @@
 							IFNULL(sk.koor_shift1, 0)
 							+ IFNULL(sk.koor_shift2, 0)
 							+ IFNULL(sk.koor_shift3, 0)
-						) AS grand_total
+						)
+
+						+ MAX(
+							IFNULL(tamu_h.tamu_shift1, 0)
+						)
+
+						AS grand_total
 
 					FROM (
 						SELECT
@@ -498,6 +510,14 @@
 
 						GROUP BY tanggal
 					) input_hl_umum ON input_hl_umum.tanggal = x.tanggal
+
+					LEFT JOIN (
+						SELECT tanggal, SUM(jumlah_orang) AS tamu_shift1
+						FROM cetak_makan_h
+						WHERE is_active = 1
+							AND tanggal BETWEEN :start_date AND :end_date
+						GROUP BY tanggal
+					) tamu_h ON tamu_h.tanggal = x.tanggal
 
 					GROUP BY
 						x.tanggal

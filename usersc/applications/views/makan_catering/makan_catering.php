@@ -68,82 +68,13 @@
 						width="100%">
 
 						<thead>
-							<!-- HEADER GROUP -->
 							<tr>
-								<th rowspan="2" class="text-center align-middle">
-									Tanggal
-								</th>
-
-								<th colspan="3" class="text-center">
-									Shift 1
-								</th>
-
-								<th colspan="3" class="text-center">
-									Shift 2
-								</th>
-
-								<th colspan="3" class="text-center">
-									Shift 3
-								</th>
-
-								<th colspan="3" class="text-center">
-									Total
-								</th>
-
-								<th rowspan="2" class="text-center align-middle">
-									Grand Total
-								</th>
-							</tr>
-
-							<!-- HEADER DETAIL -->
-							<tr>
-								<th class="text-center">
-									Karyawan
-								</th>
-
-								<th class="text-center">
-									Staff
-								</th>
-
-								<th class="text-center">
-									HL Umum
-								</th>
-
-								<th class="text-center">
-									Karyawan
-								</th>
-
-								<th class="text-center">
-									Staff
-								</th>
-
-								<th class="text-center">
-									HL Umum
-								</th>
-
-								<th class="text-center">
-									Karyawan
-								</th>
-
-								<th class="text-center">
-									Staff
-								</th>
-
-								<th class="text-center">
-									HL Umum
-								</th>
-
-								<th class="text-center">
-									Karyawan
-								</th>
-
-								<th class="text-center">
-									Staff
-								</th>
-
-								<th class="text-center">
-									HL Umum
-								</th>
+								<th class="text-center align-middle">Tanggal</th>
+								<th class="text-center">Shift 1</th>
+								<th class="text-center">Shift 2</th>
+								<th class="text-center">Shift 3</th>
+								<th class="text-center">Total</th>
+								<th class="text-center">Grand Total</th>
 							</tr>
 						</thead>
 
@@ -151,89 +82,93 @@
 						</tbody>
 
 <tfoot>
-    <!-- TOTAL PORSI -->
     <tr class="font-weight-bold">
         <td class="text-right">Total</td>
-
-        <!-- Shift 1 -->
-        <td class="text-center"><span id="sum_shift1_kary">0</span></td>
-        <td class="text-center"><span id="sum_shift1_staff">0</span></td>
-        <td class="text-center"><span id="sum_shift1_hl">0</span></td>
-
-        <!-- Shift 2 -->
-        <td class="text-center"><span id="sum_shift2_kary">0</span></td>
-        <td class="text-center"><span id="sum_shift2_staff">0</span></td>
-        <td class="text-center"><span id="sum_shift2_hl">0</span></td>
-
-        <!-- Shift 3 -->
-        <td class="text-center"><span id="sum_shift3_kary">0</span></td>
-        <td class="text-center"><span id="sum_shift3_staff">0</span></td>
-        <td class="text-center"><span id="sum_shift3_hl">0</span></td>
-
-        <!-- Total -->
-        <td class="text-center"><span id="sum_total_kary">0</span></td>
-        <td class="text-center"><span id="sum_total_staff">0</span></td>
-        <td class="text-center"><span id="sum_total_hl">0</span></td>
-
-        <!-- Grand Total -->
+        <td class="text-center"><span id="sum_shift1">0</span></td>
+        <td class="text-center"><span id="sum_shift2">0</span></td>
+        <td class="text-center"><span id="sum_shift3">0</span></td>
+        <td class="text-center"><span id="sum_total">0</span></td>
         <td class="text-center"><span id="sum_grand_total">0</span></td>
     </tr>
-
-    <!-- JUDUL REKAP -->
     <tr>
-        <td colspan="14" class="bg-light font-weight-bold">
+        <td colspan="6" class="bg-light font-weight-bold">
             <i class="fa fa-calculator mr-1"></i>
             LAPORAN CATERING <span id="periode_catering"></span>
         </td>
     </tr>
-
-    <!-- KARYAWAN -->
     <tr>
-        <td colspan="7" class="font-weight-bold">
-            Jumlah Makan Karyawan
-        </td>
-        <td colspan="4" class="text-center font-weight-bold">
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Karyawan</td>
+        <td colspan="2" class="text-center font-weight-bold">
             <span id="footer_jumlah_karyawan">0</span>
             x <span id="footer_harga_catering_karyawan">0</span>
         </td>
-        <td colspan="3" class="text-right font-weight-bold">
+        <td colspan="1" class="text-right font-weight-bold">
             Rp <span id="footer_harga_karyawan">0</span>
         </td>
     </tr>
-
-    <!-- STAFF -->
     <tr>
-        <td colspan="7" class="font-weight-bold">
-            Jumlah Makan Staff
-        </td>
-        <td colspan="4" class="text-center font-weight-bold">
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Staff</td>
+        <td colspan="2" class="text-center font-weight-bold">
             <span id="footer_jumlah_staff">0</span>
             x <span id="footer_harga_catering_staff">0</span>
         </td>
-        <td colspan="3" class="text-right font-weight-bold">
+        <td colspan="1" class="text-right font-weight-bold">
             Rp <span id="footer_harga_staff">0</span>
         </td>
     </tr>
-    </tr>
-
-    <!-- HL -->
     <tr>
-        <td colspan="7" class="font-weight-bold">
-            Jumlah Makan HL
-        </td>
-        <td colspan="4" class="text-center font-weight-bold">
+        <td colspan="3" class="font-weight-bold">Jumlah Makan HL</td>
+        <td colspan="2" class="text-center font-weight-bold">
             <span id="footer_jumlah_hl">0</span>
             x <span id="footer_harga_catering_hl">0</span>
         </td>
-        <td colspan="3" class="text-right font-weight-bold">
+        <td colspan="1" class="text-right font-weight-bold">
             Rp <span id="footer_harga_hl">0</span>
         </td>
     </tr>
-
-    <!-- GRAND TOTAL HARGA -->
     <tr>
-        <td colspan="11" class="font-weight-bold">Total</td>
-        <td colspan="3" class="text-right font-weight-bold">
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Non Karyawan</td>
+        <td colspan="2" class="text-center font-weight-bold">
+            <span id="footer_jumlah_non_kary">0</span>
+            x <span id="footer_harga_catering_non_kary">0</span>
+        </td>
+        <td colspan="1" class="text-right font-weight-bold">
+            Rp <span id="footer_harga_non_kary">0</span>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Supervisor</td>
+        <td colspan="2" class="text-center font-weight-bold">
+            <span id="footer_jumlah_spv">0</span>
+            x <span id="footer_harga_catering_spv">0</span>
+        </td>
+        <td colspan="1" class="text-right font-weight-bold">
+            Rp <span id="footer_harga_spv">0</span>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Koordinator</td>
+        <td colspan="2" class="text-center font-weight-bold">
+            <span id="footer_jumlah_koor">0</span>
+            x <span id="footer_harga_catering_koor">0</span>
+        </td>
+        <td colspan="1" class="text-right font-weight-bold">
+            Rp <span id="footer_harga_koor">0</span>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3" class="font-weight-bold">Jumlah Makan Tamu</td>
+        <td colspan="2" class="text-center font-weight-bold">
+            <span id="footer_jumlah_tamu">0</span>
+            x <span id="footer_harga_catering_tamu">0</span>
+        </td>
+        <td class="text-right font-weight-bold">
+            Rp <span id="footer_harga_tamu">0</span>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="5" class="font-weight-bold">Total</td>
+        <td colspan="1" class="text-right font-weight-bold">
             Rp <span id="footer_total">0</span>
         </td>
     </tr>
@@ -634,116 +569,54 @@
 						data: "tanggal",
 						className: "text-center"
 					},
-
-					// =========================
-					// SHIFT 1
-					// =========================
 					{
-						data: "shift1_kary",
+						data: null,
 						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
+						render: function(data, type, row) {
+							return (Number(row.shift1_kary) || 0)
+								+ (Number(row.shift1_staff) || 0)
+								+ (Number(row.shift1_hl) || 0)
+								+ (Number(row.shift1_non_kary) || 0)
+								+ (Number(row.shift1_spv) || 0)
+								+ (Number(row.shift1_koor) || 0)
+								+ (Number(row.shift1_tamu) || 0);
 						}
 					},
 					{
-						data: "shift1_staff",
+						data: null,
 						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
+						render: function(data, type, row) {
+							return (Number(row.shift2_kary) || 0)
+								+ (Number(row.shift2_staff) || 0)
+								+ (Number(row.shift2_hl) || 0)
+								+ (Number(row.shift2_non_kary) || 0)
+								+ (Number(row.shift2_spv) || 0)
+								+ (Number(row.shift2_koor) || 0)
+								+ (Number(row.shift2_tamu) || 0);
 						}
 					},
 					{
-						data: "shift1_hl",
+						data: null,
 						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
+						render: function(data, type, row) {
+							return (Number(row.shift3_kary) || 0)
+								+ (Number(row.shift3_staff) || 0)
+								+ (Number(row.shift3_hl) || 0)
+								+ (Number(row.shift3_non_kary) || 0)
+								+ (Number(row.shift3_spv) || 0)
+								+ (Number(row.shift3_koor) || 0)
+								+ (Number(row.shift3_tamu) || 0);
 						}
 					},
-
-					// =========================
-					// SHIFT 2
-					// =========================
-					{
-						data: "shift2_kary",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "shift2_staff",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "shift2_hl",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-
-					// =========================
-					// SHIFT 3
-					// =========================
-					{
-						data: "shift3_kary",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "shift3_staff",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "shift3_hl",
-						className: "text-center",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-
-					// =========================
-					// TOTAL
-					// =========================
-					{
-						data: "total_kary",
-						className: "text-center font-weight-bold",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "total_staff",
-						className: "text-center font-weight-bold",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-					{
-						data: "total_hl",
-						className: "text-center font-weight-bold",
-						render: function(data) {
-							return data ?? 0;
-						}
-					},
-
-					// =========================
-					// GRAND TOTAL
-					// =========================
 					{
 						data: "grand_total",
 						className: "text-center font-weight-bold",
-						render: function(data) {
-							return data ?? 0;
-						}
+						render: function(data) { return data ?? 0; }
+					},
+					{
+						data: "grand_total",
+						className: "text-center font-weight-bold",
+						render: function(data) { return data ?? 0; }
 					}
 				],
 				buttons: [
@@ -768,159 +641,109 @@
 footerCallback: function (row, data, start, end, display) {
     var api = this.api();
 
-    // =====================================================
-    // PARSE ANGKA
-    // =====================================================
     var toNumber = function (value) {
-        if (value === null || value === undefined || value === '') {
-            return 0;
-        }
-
-        if (typeof value === 'number') {
-            return value;
-        }
-
-        return parseFloat(
-            String(value).replace(/\./g, '').replace(/,/g, '.')
-        ) || 0;
+        if (value === null || value === undefined || value === '') return 0;
+        if (typeof value === 'number') return value;
+        return parseFloat(String(value).replace(/\\./g, '').replace(/,/g, '.')) || 0;
     };
 
-    // =====================================================
-    // SEMUA DATA YANG TERFILTER
-    // =====================================================
     var rows = api.rows({ search: 'applied' }).data();
 
-    // =====================================================
-    // AMBIL HARGA DARI 1 DATA
-    // =====================================================
     var harga_karyawan = 0;
     var harga_staff = 0;
     var harga_hl = 5500;
+    var harga_non_kary = 5500;
+    var harga_spv = 5500;
+    var harga_koor = 5500;
+    var harga_tamu = 5500;
 
     if (rows.length > 0) {
         harga_karyawan = toNumber(rows[0].harga_catering_kary);
         harga_staff = toNumber(rows[0].harga_catering_staff);
         harga_hl = toNumber(rows[0].harga_catering_hl);
+        harga_non_kary = toNumber(rows[0].harga_catering_non_kary);
+        harga_spv = toNumber(rows[0].harga_catering_spv);
+        harga_koor = toNumber(rows[0].harga_catering_koor);
+        harga_tamu = toNumber(rows[0].harga_catering_tamu);
     }
 
-    // =====================================================
-    // VARIABLE SUM
-    // =====================================================
-    var shift1_kary = 0;
-    var shift1_staff = 0;
-    var shift1_hl = 0;
+    var shift1 = 0, shift2 = 0, shift3 = 0;
+    var shift1_tamu = 0, shift2_tamu = 0, shift3_tamu = 0, total_tamu = 0;
+    var total_kary = 0, total_staff = 0, total_hl = 0, total_non_kary = 0;
+    var total_spv = 0, total_koor = 0, grand_total = 0;
 
-    var shift2_kary = 0;
-    var shift2_staff = 0;
-    var shift2_hl = 0;
-
-    var shift3_kary = 0;
-    var shift3_staff = 0;
-    var shift3_hl = 0;
-
-    var total_kary = 0;
-    var total_staff = 0;
-    var total_hl = 0;
-    var grand_total = 0;
-
-    // =====================================================
-    // LOOP DATA
-    // =====================================================
     rows.each(function (item) {
-        shift1_kary += toNumber(item.shift1_kary);
-        shift1_staff += toNumber(item.shift1_staff);
-        shift1_hl += toNumber(item.shift1_hl);
-
-        shift2_kary += toNumber(item.shift2_kary);
-        shift2_staff += toNumber(item.shift2_staff);
-        shift2_hl += toNumber(item.shift2_hl);
-
-        shift3_kary += toNumber(item.shift3_kary);
-        shift3_staff += toNumber(item.shift3_staff);
-        shift3_hl += toNumber(item.shift3_hl);
+        shift1 += toNumber(item.shift1_kary) + toNumber(item.shift1_staff) + toNumber(item.shift1_hl) + toNumber(item.shift1_non_kary) + toNumber(item.shift1_spv) + toNumber(item.shift1_koor);
+        shift2 += toNumber(item.shift2_kary) + toNumber(item.shift2_staff) + toNumber(item.shift2_hl) + toNumber(item.shift2_non_kary) + toNumber(item.shift2_spv) + toNumber(item.shift2_koor);
+        shift3 += toNumber(item.shift3_kary) + toNumber(item.shift3_staff) + toNumber(item.shift3_hl) + toNumber(item.shift3_non_kary) + toNumber(item.shift3_spv) + toNumber(item.shift3_koor);
+        shift1_tamu += toNumber(item.shift1_tamu);
+        shift2_tamu += toNumber(item.shift2_tamu);
+        shift3_tamu += toNumber(item.shift3_tamu);
+        total_tamu += toNumber(item.total_tamu);
+        shift1 += toNumber(item.shift1_tamu);
+        shift2 += toNumber(item.shift2_tamu);
+        shift3 += toNumber(item.shift3_tamu);
 
         total_kary += toNumber(item.total_kary);
         total_staff += toNumber(item.total_staff);
         total_hl += toNumber(item.total_hl);
-
+        total_non_kary += toNumber(item.total_non_kary);
+        total_spv += toNumber(item.total_spv);
+        total_koor += toNumber(item.total_koor);
         grand_total += toNumber(item.grand_total);
     });
 
-    // =====================================================
-    // TOTAL HARGA
-    // =====================================================
     var total_harga_karyawan = total_kary * harga_karyawan;
     var total_harga_staff = total_staff * harga_staff;
     var total_harga_hl = total_hl * harga_hl;
+    var total_harga_non_kary = total_non_kary * harga_non_kary;
+    var total_harga_spv = total_spv * harga_spv;
+    var total_harga_koor = total_koor * harga_koor;
+    var total_harga_tamu = total_tamu * harga_tamu;
+    var total_harga = total_harga_karyawan + total_harga_staff + total_harga_hl + total_harga_non_kary + total_harga_spv + total_harga_koor + total_harga_tamu;
 
-    var total_harga =
-        total_harga_karyawan +
-        total_harga_staff +
-        total_harga_hl;
-
-    // =====================================================
-    // FORMAT ANGKA
-    // =====================================================
     var formatNumber = function (angka) {
-        return new Intl.NumberFormat('id-ID', {
-            maximumFractionDigits: 0
-        }).format(angka);
+        return new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(angka);
     };
 
-    // =====================================================
-    // SHIFT 1
-    // =====================================================
-    $('#sum_shift1_kary').text(formatNumber(shift1_kary));
-    $('#sum_shift1_staff').text(formatNumber(shift1_staff));
-    $('#sum_shift1_hl').text(formatNumber(shift1_hl));
-
-    // =====================================================
-    // SHIFT 2
-    // =====================================================
-    $('#sum_shift2_kary').text(formatNumber(shift2_kary));
-    $('#sum_shift2_staff').text(formatNumber(shift2_staff));
-    $('#sum_shift2_hl').text(formatNumber(shift2_hl));
-
-    // =====================================================
-    // SHIFT 3
-    // =====================================================
-    $('#sum_shift3_kary').text(formatNumber(shift3_kary));
-    $('#sum_shift3_staff').text(formatNumber(shift3_staff));
-    $('#sum_shift3_hl').text(formatNumber(shift3_hl));
-
-    // =====================================================
-    // TOTAL PER JENIS
-    // =====================================================
-    $('#sum_total_kary').text(formatNumber(total_kary));
-    $('#sum_total_staff').text(formatNumber(total_staff));
-    $('#sum_total_hl').text(formatNumber(total_hl));
-
+    $('#sum_shift1').text(formatNumber(shift1));
+    $('#sum_shift2').text(formatNumber(shift2));
+    $('#sum_shift3').text(formatNumber(shift3));
+    $('#sum_total').text(formatNumber(grand_total));
     $('#sum_grand_total').text(formatNumber(grand_total));
+    $('#sum_shift1_tamu').text(formatNumber(shift1_tamu));
+    $('#sum_shift2_tamu').text(formatNumber(shift2_tamu));
+    $('#sum_shift3_tamu').text(formatNumber(shift3_tamu));
+    $('#sum_total_tamu').text(formatNumber(total_tamu));
 
-    // =====================================================
-    // FOOTER KARYAWAN
-    // =====================================================
+    // Footer biaya tetap menggunakan rincian Karyawan, Staff, dan HL.
     $('#footer_jumlah_karyawan').text(formatNumber(total_kary));
     $('#footer_harga_catering_karyawan').text(formatNumber(harga_karyawan));
     $('#footer_harga_karyawan').text(formatNumber(total_harga_karyawan));
 
-    // =====================================================
-    // FOOTER STAFF
-    // =====================================================
     $('#footer_jumlah_staff').text(formatNumber(total_staff));
     $('#footer_harga_catering_staff').text(formatNumber(harga_staff));
     $('#footer_harga_staff').text(formatNumber(total_harga_staff));
 
-    // =====================================================
-    // FOOTER HL
-    // =====================================================
     $('#footer_jumlah_hl').text(formatNumber(total_hl));
     $('#footer_harga_catering_hl').text(formatNumber(harga_hl));
     $('#footer_harga_hl').text(formatNumber(total_harga_hl));
 
-    // =====================================================
-    // GRAND TOTAL HARGA
-    // =====================================================
+    $('#footer_jumlah_non_kary').text(formatNumber(total_non_kary));
+    $('#footer_harga_catering_non_kary').text(formatNumber(harga_non_kary));
+    $('#footer_harga_non_kary').text(formatNumber(total_harga_non_kary));
+
+    $('#footer_jumlah_spv').text(formatNumber(total_spv));
+    $('#footer_harga_catering_spv').text(formatNumber(harga_spv));
+    $('#footer_harga_spv').text(formatNumber(total_harga_spv));
+
+    $('#footer_jumlah_koor').text(formatNumber(total_koor));
+    $('#footer_harga_catering_koor').text(formatNumber(harga_koor));
+    $('#footer_harga_koor').text(formatNumber(total_harga_koor));
+    $('#footer_jumlah_tamu').text(formatNumber(total_tamu));
+    $('#footer_harga_catering_tamu').text(formatNumber(harga_tamu));
+    $('#footer_harga_tamu').text(formatNumber(total_harga_tamu));
+
     $('#footer_total').text(formatNumber(total_harga));
 }
 
