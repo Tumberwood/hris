@@ -45,7 +45,7 @@
 				->setFormatter( Format::ifEmpty( 0 ) ),
 				Field::inst( 'hgsemtd_hl.id_hemxxmh' )
 				->setFormatter( Format::ifEmpty( 0 ) ),
-				Field::inst( 'hgsemtd_hl.id_holxxmd' )
+				Field::inst( 'hgsemtd_hl.id_hobxxmh' )
 				->setFormatter( Format::ifEmpty( 0 ) ),
 				Field::inst( 'hgsemtd_hl.kode' ),
 				Field::inst( 'hgsemtd_hl.nama' ),
@@ -91,14 +91,14 @@
 
 		// if ($select_bagian > 0){
 		// 	$editor
-		// 	->where('hgsemtd_hl.id_holxxmd',$select_bagian);
+		// 	->where('hgsemtd_hl.id_hobxxmh',$select_bagian);
 		// }
 
 		if ( ! empty($select_bagian) ) {
 			$editor->where( function ( $q ) use ( $select_bagian ) {
 				$q->where( function ( $q2 ) use ( $select_bagian ) {
 					foreach ( $select_bagian as $id ) {
-						$q2->or_where( 'hgsemtd_hl.id_holxxmd', $id, '=' );
+						$q2->or_where( 'hgsemtd_hl.id_hobxxmh', $id, '=' );
 					}
 				} );
 			} );

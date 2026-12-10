@@ -114,7 +114,7 @@
                         id_hgsptth_hl,
                         id_htsptth_v3,
                         id_hemxxmh,
-                        id_holxxmd,
+                        id_hobxxmh,
                         id_htsxxmh,
                         nama,
                         shift
@@ -123,7 +123,7 @@
                         :id_hgsptth_hl,
                         b.id_htsptth_v3,
                         b.id_hemxxmh,
-                        b.id_holxxmd,
+                        b.id_hobxxmh,
                         b.id_htsxxmh,
                         b.nama,
                         b.shift
@@ -146,7 +146,7 @@
                         id_hgsptth_hl,
                         id_htsptth_v3,
                         id_hemxxmh,
-                        id_holxxmd,
+                        id_hobxxmh,
                         id_htsxxmh,
                         nama,
                         shift
@@ -170,7 +170,7 @@
                         :id_hgsptth_hl,
                         b.id_htsptth_v3,
                         b.id_hemxxmh,
-                        b.id_holxxmd,
+                        b.id_hobxxmh,
                         if(b.nama = "minggu", b.id_htsxxmh, ifnull(c.id_htsxxmh, jadwal_max) ) AS id_htsxxmh,
                         b.nama,
                         if(b.nama = "minggu", b.shift, 

@@ -281,7 +281,7 @@
 		var id_hemxxmh_old = 0;
 		var id_htsptth_v3_old = 0;
 		var id_hgsptth_hl_old = 0;
-		var id_holxxmd_old = 0;
+		var id_hobxxmh_old = 0;
 		var select_bagian = 0;
 		var generated_on = null;
 		
@@ -301,11 +301,11 @@
 			allowClear: true,
 			multiple: true,
 			ajax: {
-				url: "../../models/holxxmd/holxxmd_fn_opt.php",
+				url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 				dataType: 'json',
 				data: function (params) {
 					var query = {
-						id_holxxmd_old: id_holxxmd_old,
+						id_hobxxmh_old: id_hobxxmh_old,
 						search: params.term || '',
 						page: params.page || 1
 					}
@@ -779,7 +779,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -858,18 +858,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -952,8 +952,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_sabtu_s1.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_sabtu_s1.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_sabtu_s1.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -1053,7 +1053,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -1063,7 +1063,7 @@
 			tblhgsemtd_hl_sabtu_s1.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -1130,7 +1130,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -1209,18 +1209,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -1303,8 +1303,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_sabtu_s2.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_sabtu_s2.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_sabtu_s2.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -1404,7 +1404,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -1414,7 +1414,7 @@
 			tblhgsemtd_hl_sabtu_s2.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -1481,7 +1481,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -1560,18 +1560,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -1654,8 +1654,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_sabtu_s3.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_sabtu_s3.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_sabtu_s3.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -1755,7 +1755,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -1765,7 +1765,7 @@
 			tblhgsemtd_hl_sabtu_s3.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -1833,7 +1833,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -1912,18 +1912,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -2006,8 +2006,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_minggu_s1.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_minggu_s1.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_minggu_s1.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -2107,7 +2107,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -2117,7 +2117,7 @@
 			tblhgsemtd_hl_minggu_s1.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -2184,7 +2184,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -2263,18 +2263,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -2357,8 +2357,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_minggu_s2.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_minggu_s2.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_minggu_s2.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -2458,7 +2458,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -2468,7 +2468,7 @@
 			tblhgsemtd_hl_minggu_s2.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -2535,7 +2535,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -2614,18 +2614,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -2708,8 +2708,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_minggu_s3.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_minggu_s3.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_minggu_s3.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -2809,7 +2809,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -2819,7 +2819,7 @@
 			tblhgsemtd_hl_minggu_s3.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -2887,7 +2887,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -2966,18 +2966,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -3060,8 +3060,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_senjum_s1.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_senjum_s1.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_senjum_s1.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -3161,7 +3161,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -3171,7 +3171,7 @@
 			tblhgsemtd_hl_senjum_s1.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -3238,7 +3238,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -3317,18 +3317,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -3411,8 +3411,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_senjum_s2.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_senjum_s2.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_senjum_s2.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -3512,7 +3512,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -3522,7 +3522,7 @@
 			tblhgsemtd_hl_senjum_s2.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
@@ -3589,7 +3589,7 @@
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_hl_only.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
@@ -3668,18 +3668,18 @@
 					},
 					{
 						label: "Bagian <sup class='text-danger'>*<sup>",  
-						name: "hgsemtd_hl.id_holxxmd",
+						name: "hgsemtd_hl.id_hobxxmh",
 						type: "select2",
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/holxxmd/holxxmd_fn_opt.php",
+								url: "../../models/hobxxmh/hobxxmh_fn_opt.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
-										id_holxxmd_old: id_holxxmd_old,
+										id_hobxxmh_old: id_hobxxmh_old,
 										search: params.term || '',
 										page: params.page || 1
 									}
@@ -3762,8 +3762,8 @@
 				
 				if(action == 'create'){
 					tblhgsemtd_hl_senjum_s3.rows().deselect();
-					id_holxxmd_old = select_bagian;
-					edthgsemtd_hl_senjum_s3.field('hgsemtd_hl.id_holxxmd').val(select_bagian);
+					id_hobxxmh_old = select_bagian;
+					edthgsemtd_hl_senjum_s3.field('hgsemtd_hl.id_hobxxmh').val(select_bagian);
 				}
 			});
 
@@ -3863,7 +3863,7 @@
 				is_active_d       = data_hgsemtd_hl.is_active;
 				id_hemxxmh_old       = data_hgsemtd_hl.id_hemxxmh;
 				id_htsptth_v3_old       = data_hgsemtd_hl.id_htsptth_v3;
-				id_holxxmd_old       = data_hgsemtd_hl.id_holxxmd;
+				id_hobxxmh_old       = data_hgsemtd_hl.id_hobxxmh;
 				id_htsxxmh_old       = data_hgsemtd_hl.id_htsxxmh;
 				
 				// atur hak akses
@@ -3873,7 +3873,7 @@
 			tblhgsemtd_hl_senjum_s3.on( 'deselect', function() {
 				id_hgsemtd_hl = '';
 				is_active_d = 0;
-				id_holxxmd_old = 0;
+				id_hobxxmh_old = 0;
 				id_hemxxmh_old = 0;
 				id_htsxxmh_old = 0;
 				id_htsptth_v3_old = 0;
