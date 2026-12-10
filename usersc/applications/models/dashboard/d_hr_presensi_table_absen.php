@@ -109,6 +109,12 @@
                 '.$where.'
                 AND a.tanggal BETWEEN :start_date AND :end_date
                 AND a.status_presensi_in = "AL"
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM htsrptd AS cari
+                    WHERE cari.tanggal = a.tanggal
+                    AND cari.id_hemxxmh_pengaju = peg.id
+                )
                 AND absen.nama = :absen
         ) AS result
         ORDER BY result.id ASC
