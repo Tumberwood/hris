@@ -1,0 +1,101 @@
+<?php
+	include( "../../../../users/init.php" );
+	include( "../../../../usersc/lib/DataTables.php" );
+
+	use
+		DataTables\Editor,
+		DataTables\Editor\Field,
+		DataTables\Editor\Format,
+		DataTables\Editor\Mjoin,
+		DataTables\Editor\Options,
+		DataTables\Editor\Upload,
+		DataTables\Editor\Validate,
+		DataTables\Editor\ValidateOptions,
+		DataTables\Editor\Query,
+		DataTables\Editor\Result;
+	
+	// ----------- do not erase
+	$show_inactive_status = $_POST['show_inactive_status_hgsemtd_hl'];
+	// do not erase
+
+	// $select_bagian = 0;
+	// if (isset($_POST['select_bagian'])) {
+	// 	$select_bagian = $_POST['select_bagian'];
+	// }
+
+	$select_bagian = [];
+	if (isset($_POST['select_bagian'])) {
+		// pastikan array, ubah ke integer, buang nilai kosong/0
+		$select_bagian = array_filter(
+			array_map('intval', (array) $_POST['select_bagian'])
+		);
+	}
+	// -----------
+	// print_r($_POST['id_hgsptth_hl']);
+	if ( ! isset($_POST['id_hgsptth_hl']) || ! is_numeric($_POST['id_hgsptth_hl']) ) {
+		echo json_encode( [ "data" => [] ] );
+	}else{
+		$editor = Editor::inst( $db, 'hgsemtd_hl' )
+			->debug(true)
+			->fields(
+				Field::inst( 'hgsemtd_hl.id' ),
+				Field::inst( 'hgsemtd_hl.id_hgsptth_hl' ),
+				Field::inst( 'hgsemtd_hl.id_htsxxmh' ),
+				Field::inst( 'hgsemtd_hl.id_htsptth_v3' )
+				->setFormatter( Format::ifEmpty( 0 ) ),
+				Field::inst( 'hgsemtd_hl.id_hemxxmh' )
+				->setFormatter( Format::ifEmpty( 0 ) ),
+				Field::inst( 'hgsemtd_hl.id_holxxmd' )
+				->setFormatter( Format::ifEmpty( 0 ) ),
+				Field::inst( 'hgsemtd_hl.kode' ),
+				Field::inst( 'hgsemtd_hl.nama' ),
+				Field::inst( 'hgsemtd_hl.shift' ),
+				Field::inst( 'hgsemtd_hl.keterangan' ),
+				Field::inst( 'hgsemtd_hl.is_active' ),
+				Field::inst( 'hgsemtd_hl.created_by' )
+					->set( Field::SET_CREATE )
+					->setValue($_SESSION['user']),
+				Field::inst( 'hgsemtd_hl.last_edited_by' )
+					->set( Field::SET_EDIT )
+					->setValue($_SESSION['user']),
+				Field::inst( 'hgsemtd_hl.created_on' )
+				->set( Field::SET_CREATE ),
+				
+				Field::inst( 'hgsemtd_hl.jam' ),
+				
+				Field::inst( 'concat(hemxxmh.kode," - ",hemxxmh.nama) as hemxxmh_data' ),
+				Field::inst( 'concat(htsxxmh.jam_awal," - ",htsxxmh.jam_akhir) as htsxxmh_data' )
+			)
+			->leftJoin( 'hemxxmh','hemxxmh.id','=','hgsemtd_hl.id_hemxxmh' )
+			->leftJoin( 'hemjbmh','hemjbmh.id_hemxxmh','=','hemxxmh.id' )
+			->leftJoin( 'htsxxmh','htsxxmh.id','=','hgsemtd_hl.id_htsxxmh' )
+			->where('hgsemtd_hl.id_hgsptth_hl',$_POST['id_hgsptth_hl'])
+			->where('hgsemtd_hl.nama',"sabtu")
+			->where('hgsemtd_hl.shift',3)
+			;
+		
+		// do not erase
+		// function show / hide inactive document
+		if ($show_inactive_status == 0){
+			$editor
+				->where( 'hgsemtd_hl.is_active', 1);
+		}
+
+		if ( ! empty($select_bagian) ) {
+			$editor->where( function ( $q ) use ( $select_bagian ) {
+				$q->where( function ( $q2 ) use ( $select_bagian ) {
+					foreach ( $select_bagian as $id ) {
+						$q2->or_where( 'hgsemtd_hl.id_holxxmd', $id, '=' );
+					}
+				} );
+			} );
+		}
+		
+		include( "hgsemtd_hl_sabtu_extra.php" );
+		include( "../../../helpers/edt_log.php" );
+		
+		$editor
+			->process( $_POST )
+			->json();
+	}
+?>
