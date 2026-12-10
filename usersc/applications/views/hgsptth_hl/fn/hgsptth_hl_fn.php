@@ -68,9 +68,9 @@
             edt.field('hgsemtd_hl.id_htsxxmh').error( 'Wajib diisi!' );
         }
 
-        id_holxxmd = edt.field('hgsemtd_hl.id_holxxmd').val();
-        if(!id_holxxmd || id_holxxmd == ''){
-            edt.field('hgsemtd_hl.id_holxxmd').error( 'Wajib diisi!' );
+        id_hobxxmh = edt.field('hgsemtd_hl.id_hobxxmh').val();
+        if(!id_hobxxmh || id_hobxxmh == ''){
+            edt.field('hgsemtd_hl.id_hobxxmh').error( 'Wajib diisi!' );
         }
 
         id_htsptth_v3 = edt.field('hgsemtd_hl.id_htsptth_v3').val();
