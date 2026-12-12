@@ -24,6 +24,8 @@
 			Field::inst( 'ganti_cuti.id' ),
 			Field::inst( 'ganti_cuti.id_hemxxmh' )
 				->setFormatter( Format::ifEmpty( 0 ) ),
+			Field::inst( 'ganti_cuti.id_htlgnth' )
+				->setFormatter( Format::ifEmpty( 0 ) ),
 			Field::inst( 'ganti_cuti.kode' )
 				->setFormatter( function ( $val ) {
 					return strtoupper($val);
@@ -56,7 +58,7 @@
 					'from' => 'd M Y',
 					'to' =>   'Y-m-d'
 				) ),
-			Field::inst( 'ganti_cuti.htlgnth' )
+			Field::inst( 'htlgnth.tanggal' )
 				->getFormatter( function ( $val, $data, $opts ) {
 					if ($val === '0000-00-00' || $val === null){
 						echo '';

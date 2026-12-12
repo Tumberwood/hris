@@ -23,7 +23,6 @@
                             <tr>
                                 <th>ID</th>
                                 <th>Nama</th>
-                                <th>Jenis</th>
                                 <th>Tanggal</th>
                                 <th>Keterangan</th>
                                 <th>Approval</th>

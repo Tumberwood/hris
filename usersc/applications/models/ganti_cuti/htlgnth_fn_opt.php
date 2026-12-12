@@ -56,7 +56,7 @@
                 ->where('htlgnth.kode', '%' . $q . '%', 'LIKE' )
                 ->or_where('htlgnth.nama', '%' . $q . '%', 'LIKE' );
         } )
-        ->order('htlgnth.id')
+        ->order('htlgnth.id desc')
         ->limit($resultCount)
         ->offset($offset)
         ->exec();
