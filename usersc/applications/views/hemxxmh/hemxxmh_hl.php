@@ -137,7 +137,7 @@
 								<editor-field name="hemjbmh.grup_hk"></editor-field>
 							</div>
 							<div class="col-lg-6">
-								<editor-field name="hemxxmh.gender"></editor-field>
+								<editor-field name="hemjbmh.jumlah_grup"></editor-field>
 							</div>
 						</div>
 						<div class="row">
@@ -145,7 +145,7 @@
 								<editor-field name="hemxxmh.tanggal_lahir"></editor-field>
 							</div>
 							<div class="col-lg-6">
-								<editor-field name="hemjbmh.is_harian_lepas"></editor-field>
+								<editor-field name="hemxxmh.gender"></editor-field>
 							</div>
 						</div>
 					</div>

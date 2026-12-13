@@ -34,7 +34,7 @@
 				JOIN htlgnth b on b.id = a.id_htlgnth
 				WHERE a.id = :id_transaksi
 	');
-	$rs_cuti= $qs_cuti>fetch();
+	$rs_cuti= $qs_cuti->fetch();
 
 	$tanggal 	= $rs_cuti['tanggal'];
 	$id_hemxxmh = $rs_cuti['id_hemxxmh'];
