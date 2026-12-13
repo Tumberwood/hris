@@ -106,12 +106,14 @@
 						label: "Nama<sup class='text-danger'>*<sup>",
 						name: "hesxxtd_resign.id_hemxxmh",
 						type: "select2",
+						fieldInfo: 'Karyawan Include HL & Umum',
 						opts: {
 							placeholder : "Select",
 							allowClear: true,
 							multiple: false,
 							ajax: {
-								url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								// url: "../../models/hemxxmh/hemxxmh_fn_opt.php",
+								url: "../../models/hemxxmh/hemxxmh_fn_opt_include_hl_umum.php",
 								dataType: 'json',
 								data: function (params) {
 									var query = {
