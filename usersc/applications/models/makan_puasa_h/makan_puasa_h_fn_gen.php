@@ -19,21 +19,31 @@
 		$rows = $db->raw()
 			->bind(':tanggal_awal', $start)
 			->bind(':tanggal_akhir', $endExclusive)
+			->bind(':tanggal_awal_puasa', $start)
+			->bind(':tanggal_akhir_puasa', $header['tanggal_akhir'])
 			->bind(':nominal', $nominal)
 			->bind(':nominal_total', $nominal)
-			->exec("SELECT a.id_hemxxmh, b.kode, b.nama,
+			->exec("SELECT
+				:tanggal_awal_puasa AS tanggal_awal_puasa,
+				:tanggal_akhir_puasa AS tanggal_akhir_puasa,
+				a.id_hemxxmh,
+				b.kode,
+				b.nama,
 				COUNT(DISTINCT DATE(a.tanggal)) AS jumlah_hari,
 				:nominal AS nominal_per_hari,
+				MAX(d.nama) AS sub_tipe,
 				COUNT(DISTINCT DATE(a.tanggal)) * :nominal_total AS total_uang_puasa
 				FROM htsprrd a
 				JOIN hemxxmh b ON b.id = a.id_hemxxmh
+				JOIN hemjbmh c ON c.id_hemxxmh = b.id
+				JOIN heyxxmd d ON d.id = c.id_heyxxmd
 				WHERE a.tanggal >= :tanggal_awal AND a.tanggal < :tanggal_akhir
 				AND a.st_jadwal LIKE '%PAGI%'
 				AND a.status_presensi_in = 'HK'
 				AND b.agama = 'Islam'
 				AND COALESCE(b.nama, '') NOT LIKE '%AGUS PRIYO%'
-				AND COALESCE(b.nama, '') NOT LIKE '%STAFF%'
-				AND COALESCE(b.nama, '') NOT LIKE '%HL UMUM%'
+				AND COALESCE(d.nama, '') NOT LIKE '%STAFF%'
+				AND c.is_harian_lepas = 0
 				GROUP BY a.id_hemxxmh, b.kode, b.nama");
 
 		$db->query('delete', 'makan_puasa_d')->where('id_makan_puasa_h', $id)->exec();
@@ -49,6 +59,7 @@
 				->set('jumlah_hari', $row['jumlah_hari'])
 				->set('nominal', $row['nominal_per_hari'])
 				->set('nominal_puasa', $row['nominal_per_hari'])
+				->set('sub_tipe', $row['sub_tipe'])
 				->set('total_uang_puasa', $row['total_uang_puasa'])
 				->set('is_active', 1)
 				->set('created_by', $_SESSION['user'] ?? null)

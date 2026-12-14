@@ -74,6 +74,25 @@
 				<h5>Peserta</h5>
 			</div>
 			<div class="ibox-content">
+				<div class="alert alert-info">
+					<button class="btn btn-link p-0" type="button" data-toggle="collapse" data-target="#ketentuanGeneratePuasa" aria-expanded="false" aria-controls="ketentuanGeneratePuasa">
+						<i class="fa fa-info-circle"></i> Petunjuk Generate dan ketentuan perhitungan
+						<i class="fa fa-chevron-down"></i>
+					</button>
+					<div class="collapse" id="ketentuanGeneratePuasa">
+						<div class="pt-2">
+							<p>Pilih transaksi makan puasa di tabel header, lalu klik <strong>GENERATE</strong>.</p>
+							<p>Peserta dihitung berdasarkan ketentuan berikut:</p>
+							<ul>
+								<li>Beragama Islam dan tanggal presensi berada dalam periode puasa.</li>
+								<li>Jadwal mengandung <strong>PAGI</strong> dengan status presensi masuk <strong>HK</strong>.</li>
+								<li>Nama tidak mengandung <strong>AGUS PRIYO</strong>.</li>
+								<li>Sub tipe bukan <strong>STAFF</strong>.</li>
+								<li>Bukan karyawan harian lepas.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
 				<div class="table-responsive">
                     <table id="tblmakan_puasa_d" class="table table-striped table-bordered table-hover nowrap" width="100%">
                         <thead>
@@ -82,9 +101,20 @@
                                 <th>id_makan_puasa_h</th>
 								<th>NIK</th>
 								<th>Nama</th>
-								<th>Jumlah Hari</th><th>Nominal per Hari</th><th>Total Uang Puasa</th>
+								<th>Jumlah Hari</th>
+								<th>Nominal per Hari</th>
+								<th>Sub Tipe</th>
+								<th>Total Uang Puasa</th>
                             </tr>
                         </thead>
+                        <tfoot>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th colspan="5" class="text-right">Total Uang Puasa</th>
+                                <th class="text-right"></th>
+                            </tr>
+                        </tfoot>
                     </table>
 				</div>
 			</div>
@@ -394,7 +424,7 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 						d.id_makan_puasa_h = id_makan_puasa_h;
 					}
 				},
-				order: [[ 2, "desc" ]],
+				order: [[ 2, "asc" ]],
 				columns: [
 					{ data: "makan_puasa_d.id",visible:false },
 					{ data: "makan_puasa_d.id_makan_puasa_h",visible:false },
@@ -402,6 +432,7 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 					{ data: "hemxxmh.nama" },
 					{ data: "makan_puasa_d.jumlah_hari", render: $.fn.dataTable.render.number(',', '.', 0, '', ''), class: 'text-right' },
 					{ data: "makan_puasa_d.nominal_puasa", render: $.fn.dataTable.render.number(',', '.', 0, '', ''), class: 'text-right' },
+					{ data: "makan_puasa_d.sub_tipe" },
 					{ data: "makan_puasa_d.total_uang_puasa", render: $.fn.dataTable.render.number(',', '.', 0, '', ''), class: 'text-right' },
 				],
 				buttons: [
@@ -424,6 +455,13 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 					if ( data.makan_puasa_d.is_active == 0 ) {
 						$('td', row).addClass('text-danger');
 					}
+				},
+				footerCallback: function( row, data, start, end, display ) {
+					var api = this.api();
+					var total = api.column(7, { search: 'applied' }).data().reduce(function(sum, value) {
+						return sum + (parseFloat(value) || 0);
+					}, 0);
+					$(api.column(7).footer()).html(total.toLocaleString('en-US', { maximumFractionDigits: 0 }));
 				}
 			} );
 

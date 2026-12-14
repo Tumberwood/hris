@@ -23,6 +23,7 @@
 			Field::inst('makan_puasa_d.nominal'),
 			Field::inst('makan_puasa_d.jumlah_hari'),
 			Field::inst('makan_puasa_d.nominal_puasa'),
+			Field::inst('makan_puasa_d.sub_tipe'),
 			Field::inst('makan_puasa_d.total_uang_puasa'),
 			Field::inst('makan_puasa_d.created_by')->set(Field::SET_CREATE)->setValue($_SESSION['user']),
 			Field::inst('makan_puasa_d.created_on')->set(Field::SET_CREATE),
