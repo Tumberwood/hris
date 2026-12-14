@@ -94,6 +94,9 @@
 							<div class="col-lg-6">
 								<editor-field name="hemxxmh.kode_finger"></editor-field>
 							</div>
+							<div class="col-lg-6">
+								<editor-field name="hemdcmh.ktp_no"></editor-field>
+							</div>
 						</div>
 						<div class="row">
 							<div class="col-lg-6">
@@ -103,14 +106,6 @@
 								<editor-field name="hemjbmh.id_hodxxmh"></editor-field>
 							</div>
 						</div>
-						<!-- <div class="row">
-							<div class="col-lg-6">
-								<editor-field name="hemjbmh.id_hetxxmh"></editor-field>
-							</div>
-							<div class="col-lg-6">
-								<editor-field name="hemjbmh.id_hevgrmh"></editor-field>
-							</div>
-						</div> -->
 						<div class="row">
 							<div class="col-lg-6">
 								<editor-field name="hemjbmh.id_hobxxmh"></editor-field>
@@ -166,7 +161,7 @@
                                 <th>ID</th>
                                 <th>Kode</th>
                                 <th>Kode Finger</th>
-                                <!-- <th>No KTP</th> -->
+                                <th>No KTP</th>
                                 <th>Nama</th>
                                 
 								<th>Divisi</th>
@@ -1701,7 +1696,7 @@
 					{ data: "hemxxmh.id",visible:false },
 					{ data: "hemxxmh.kode" },
 					{ data: "hemxxmh.kode_finger" },
-					// { data: "hemdcmh.ktp_no" },
+					{ data: "hemdcmh.ktp_no" },
 					{ data: "hemxxmh.nama" }, //4
 					
 					{ data: "hovxxmh.nama" },	//divisi
