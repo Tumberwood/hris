@@ -64,6 +64,14 @@
 								<editor-field name="hemxxmh.asal_non_karyawan"></editor-field>
 							</div>
 						</div>
+						<div class="row">
+							<div class="col-lg-6">
+								<editor-field name="hemjbmh.tanggal_masuk"></editor-field>
+							</div>
+							<div class="col-lg-6">
+								<editor-field name="hemjbmh.tanggal_keluar"></editor-field>
+							</div>
+						</div>
 					</div>
 				</div>
 				<!-- end Custom Form Datatables Editor -->
@@ -76,6 +84,8 @@
                                 <th>Nama</th>
 								<th>Bagian</th>
 								<th>Asal</th>
+								<th>Tanggal Join</th>
+								<th>Tanggal Keluar</th>
                             </tr>
                         </thead>
                     </table>
@@ -905,6 +915,19 @@
 						}
 					},
 					{
+						label: "Tanggal Keluar",
+						name: "hemjbmh.tanggal_keluar",
+						type: "datetime",
+						def: function () { 
+							return new Date(); 
+						},
+						opts:{
+							minDate: new Date('1900-01-01'),
+							firstDay: 0
+						},
+						format: 'DD MMM YYYY'
+					},
+					{
 						label: "Tanggal Join",
 						name: "hemjbmh.tanggal_masuk",
 						type: "datetime",
@@ -1378,6 +1401,8 @@
 					{ data: "hemxxmh.nama" }, //nama
 					{ data: "hobxxmh.nama" },	//Bagian
 					{ data: "hemxxmh.asal_non_karyawan" }, //asal
+					{ data: "hemjbmh.tanggal_masuk" }, //asal
+					{ data: "hemjbmh.tanggal_keluar" }, //asal
 				],
 				buttons: [
 

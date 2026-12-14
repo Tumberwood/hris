@@ -410,6 +410,10 @@
 				AND izin.tanggal = a.tanggal
 
 				WHERE jb.is_non_karyawan = 1
+				AND (
+					jb.tanggal_keluar IS NULL
+					OR jb.tanggal_keluar < :end_date
+				)
 				AND a.tanggal BETWEEN :start_date AND :end_date
 				' . $where . '
 
