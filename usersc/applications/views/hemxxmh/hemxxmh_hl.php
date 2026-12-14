@@ -103,25 +103,25 @@
 								<editor-field name="hemjbmh.id_hodxxmh"></editor-field>
 							</div>
 						</div>
-						<div class="row">
+						<!-- <div class="row">
 							<div class="col-lg-6">
 								<editor-field name="hemjbmh.id_hetxxmh"></editor-field>
 							</div>
 							<div class="col-lg-6">
 								<editor-field name="hemjbmh.id_hevgrmh"></editor-field>
 							</div>
-						</div>
+						</div> -->
 						<div class="row">
 							<div class="col-lg-6">
 								<editor-field name="hemjbmh.id_hobxxmh"></editor-field>
 							</div>
 							<div class="col-lg-6">
-								<editor-field name="hemjbmh.id_heyxxmd"></editor-field>
+								<editor-field name="hemjbmh.id_hosxxmh"></editor-field>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-lg-6">
-								<editor-field name="hemjbmh.id_hesxxmh"></editor-field>
+								<editor-field name="hemjbmh.id_heyxxmd"></editor-field>
 							</div>
 							<div class="col-lg-6">
 								<editor-field name="hemjbmh.id_heyxxmh"></editor-field>
@@ -164,15 +164,16 @@
 								<th>Divisi</th>
 								<th>Department</th>
 								<th>Unit Kerja</th>
-								<th>Jabatan</th>
-								<th>Grup Jabatan</th>
+								<!-- <th>Jabatan</th>
+								<th>Grup Jabatan</th> -->
 								<th>Bagian</th>
 								<th>Sub Tipe</th>
-								<th>Status</th>
+								<!-- <th>Status</th> -->
 								<th>Tipe</th>
 
                                 <th>Tanggal Join</th>
                                 <th>Grup HK</th>
+                                <th>4 Grup</th>
                                 <th>Gender</th>
                                 <th>Tanggal Lahir</th>
                                 <th>Harian Lepas</th>
@@ -1698,12 +1699,12 @@
 					{ data: "hovxxmh.nama" },	//divisi
 					{ data: "hodxxmh.nama" },	//dep
 					{ data: "hosxxmh.nama" },	//unit
-					{ data: "hetxxmh.nama" },	//jab
-					{ data: "hevgrmh.nama" },	//grup
+					// { data: "hetxxmh.nama" },	//jab
+					// { data: "hevgrmh.nama" },	//grup
 					{ data: "hobxxmh.nama" },	//Bagian
 
 					{ data: "heyxxmd.nama" },	//Sub Tipe
-					{ data: "hesxxmh.nama" },	//Status
+					// { data: "hesxxmh.nama" },	//Status
 					{ data: "heyxxmh.nama" },	//Tipe
 
 					{ data: "hemjbmh.tanggal_masuk" },
@@ -1716,6 +1717,20 @@
 								return '5HK';
 							}else if(data == 2){
 								return '6HK';
+							}else{
+								return '<span class="text-danger"> Data Invalid</span>';
+							}
+						}
+					},
+					{ 
+						data: "hemjbmh.jumlah_grup",
+						render: function (data){
+							if (data == 0){
+								return '';
+							}else if(data == 1){
+								return 'Tidak';
+							}else if(data == 2){
+								return 'Ya';
 							}else{
 								return '<span class="text-danger"> Data Invalid</span>';
 							}
