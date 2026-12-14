@@ -195,15 +195,27 @@
 		->leftJoin( 'holxxmd_2','holxxmd_2.id','=','hemjbmh.id_holxxmd_2' )
 		->leftJoin( 'hevgrmh','hevgrmh.id','=','hemjbmh.id_hevgrmh' )
 		->leftJoin( 'hobxxmh','hobxxmh.id','=','hemjbmh.id_hobxxmh' )
-		->leftJoin( 'gtxpkmh','gtxpkmh.id','=','hemdcmh.id_gtxpkmh' )
-		->where( 'hemjbmh.is_non_karyawan', 1)
-		;
+		->leftJoin( 'gtxpkmh','gtxpkmh.id','=','hemdcmh.id_gtxpkmh' );
 	
 	// do not erase
 	// function show / hide inactive document
 	if ($show_inactive_status == 0){
 		$editor
-			->where( 'hemxxmh.is_active', 1);
+			->where('hemjbmh.is_non_karyawan', 1)
+			->where('hemxxmh.is_active', 1)
+			->where(function ($q) use ($tanggal_akhir) {
+				$q->where(function ($r) use ($tanggal_akhir) {
+					$r->where('hemjbmh.tanggal_keluar', null)
+						->or_where(
+							'hemjbmh.tanggal_keluar',
+							$tanggal_akhir->format('Y-m-d'),
+							'<'
+						);
+				});
+			});
+	} else if ($show_inactive_status == 1) {
+		$editor
+			->where('hemjbmh.is_non_karyawan', 1);
 	}
 	
 	include( "hemxxmh_extra.php" );

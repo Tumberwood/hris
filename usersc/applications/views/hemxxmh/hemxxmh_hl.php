@@ -1340,7 +1340,7 @@
 				if (action == 'edit') {
 					edthemxxmh.field('status_aktif').show();
 					edthemxxmh.field('status_aktif').val(is_active);
-					edthemxxmh.field('hemjbmh.grup_hk').hide();
+					// edthemxxmh.field('hemjbmh.grup_hk').hide();
 					// edthemxxmh.field('hemjbmh.jumlah_grup').disable();
 					edthemxxmh.field('hemjbmh.tanggal_akhir_kontrak').hide();
 				} else {
