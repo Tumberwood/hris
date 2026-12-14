@@ -53,7 +53,10 @@ function parseTanggalExcel($value)
     }
 
     // Contoh format Jepang: 2007年4月18日
-    if (preg_match('/(\d{4})年(\d{1,2})月(\d{1,2})日/u', $value, $m)) {
+    if (
+        preg_match('/(\d{4})年(\d{1,2})月(\d{1,2})日/u', $value, $m) === 1
+        && isset($m[1], $m[2], $m[3])
+    ) {
         $tahun = (int)$m[1];
         $bulan = (int)$m[2];
         $hari  = (int)$m[3];
@@ -288,16 +291,22 @@ try {
             $masterIds = array();
             foreach ($masterValues as $field => $master) {
                 $masterName = normalizeText($master['name']);
+
+                // Jika kolom master kosong, simpan NULL.
+                // Saat UPDATE, NULL akan mempertahankan nilai master yang sudah ada.
                 if ($masterName === '') {
-                    throw new Exception('Kolom master ' . $field . ' kosong.');
+                    $masterIds[$field] = null;
+                    continue;
                 }
 
+                // Jika kolom diisi, nama master wajib ditemukan di database.
                 $masterId = getMasterId($db, $master['table'], $masterName);
                 if (!$masterId) {
                     throw new Exception(
                         'Master ' . $master['table'] . ' tidak ditemukan: ' . $masterName
                     );
                 }
+
                 $masterIds[$field] = $masterId;
             }
 
@@ -437,12 +446,12 @@ try {
                             ->exec('
                                 UPDATE hemjbmh
                                 SET
-                                    id_hovxxmh = :id_hovxxmh,
-                                    id_hodxxmh = :id_hodxxmh,
-                                    id_hosxxmh = :id_hosxxmh,
-                                    id_hobxxmh = :id_hobxxmh,
-                                    id_heyxxmd = :id_heyxxmd,
-                                    id_heyxxmh = :id_heyxxmh,
+                                    id_hovxxmh = COALESCE(:id_hovxxmh, id_hovxxmh),
+                                    id_hodxxmh = COALESCE(:id_hodxxmh, id_hodxxmh),
+                                    id_hosxxmh = COALESCE(:id_hosxxmh, id_hosxxmh),
+                                    id_hobxxmh = COALESCE(:id_hobxxmh, id_hobxxmh),
+                                    id_heyxxmd = COALESCE(:id_heyxxmd, id_heyxxmd),
+                                    id_heyxxmh = COALESCE(:id_heyxxmh, id_heyxxmh),
                                     tanggal_masuk = :tanggal_masuk,
                                     grup_hk = :grup_hk,
                                     jumlah_grup = :jumlah_grup
