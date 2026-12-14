@@ -53,7 +53,7 @@
 				<h3 class="text-info">Format file harus dalam .xlsx dan disesuaikan dengan format template</h3>
 				<hr>
 				<div>
-					<button type="button" class="btn btn-success" onclick="window.open('../../../files/uploads/template_hemxxmh_hl.xlsx');">
+					<button type="button" class="btn btn-success" onclick="window.open('../../../files/uploads/template_hemxxmh_hl_baru.xlsx');">
 						<i class="fa fa-download"></i>&nbsp;&nbsp;<span class="bold">Template</span>
 					</button>
 				</div>
@@ -148,6 +148,14 @@
 								<editor-field name="hemxxmh.gender"></editor-field>
 							</div>
 						</div>
+						<div class="row">
+							<div class="col-lg-6">
+								<editor-field name="hemdcmh.no_bpjs_tk"></editor-field>
+							</div>
+							<div class="col-lg-6">
+								<editor-field name="hemdcmh.alamat"></editor-field>
+							</div>
+						</div>
 					</div>
 				</div>
 				<!-- end Custom Form Datatables Editor -->
@@ -176,8 +184,8 @@
                                 <th>4 Grup</th>
                                 <th>Gender</th>
                                 <th>Tanggal Lahir</th>
-                                <th>Harian Lepas</th>
-                                <th>Aktif</th>
+                                <th>No. BPJS TK</th>
+                                <th>Alamat</th>
                             </tr>
                         </thead>
                     </table>
@@ -591,7 +599,7 @@
 						name: "hemdcmh.ktp_no"
 					}, 	
 					{
-						label: "No BPJS TK ",
+						label: "No. BPJS TK ",
 						// label: "No BPJS TK <sup class='text-danger'>*<sup>",
 						name: "hemdcmh.no_bpjs_tk"
 					}, 	
@@ -1738,28 +1746,8 @@
 					},
 					{ data: "hemxxmh.gender" },
 					{ data: "hemxxmh.tanggal_lahir" },
-					{ 
-						data: "hemjbmh.is_harian_lepas",
-						render: function (data){
-							if (data == 0){
-								return 'Tidak';
-							}else if(data == 1){
-								return 'Ya';
-							}
-						}
-					},
-					{ 
-						data: "hemxxmh.is_active",
-						render: function (data){
-							if (data == 0){
-								return '<i class="fa fa-remove text-danger"></i>';
-							}else if(data == 1){
-								return '<i class="fa fa-check text-navy"></i>';
-							}else if(data == -9){
-								return '<span class="text-danger">Data Error</span>';
-							}
-						}
-					}
+					{ data: "hemdcmh.no_bpjs_tk" },
+					{ data: "hemdcmh.alamat" },
 				],
 				buttons: [
 
