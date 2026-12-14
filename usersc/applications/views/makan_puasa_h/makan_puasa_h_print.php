@@ -337,7 +337,7 @@ foreach ($rs_makan_puasa as $index => $record) {
 // =====================================================
 
 $mpdf->Output(
-    'Slip_Makan Puasa_' . $id_makan_puasa_h . '.pdf',
+    'Slip_Makan_Puasa_' . $id_makan_puasa_h . '.pdf',
     'I'
 );
 
