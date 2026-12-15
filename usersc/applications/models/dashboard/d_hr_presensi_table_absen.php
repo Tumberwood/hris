@@ -34,7 +34,7 @@
         $where .= ' AND peg.id = '.$id_heyxxmh;
     }
 
-    if (isset($_POST['dept']) && $_POST['dept'] != '') {
+    if (isset($_POST['dept']) && $_POST['dept'] != '' && $_POST['dept'] != 0) {
         $where .= ' AND dep.nama = :dept';
     }
 
@@ -132,7 +132,7 @@
         ->bind(':start_date', $start_date)
         ->bind(':end_date', $end_date);
 
-    if (isset($_POST['dept']) && $_POST['dept'] != '') {
+    if (isset($_POST['dept']) && $_POST['dept'] != '' && $_POST['dept'] != 0) {
         $qs_hemxxmh->bind(':dept', $dept);
     }
 
