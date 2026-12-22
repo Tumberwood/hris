@@ -82,6 +82,8 @@
 					GROUP BY ps.id_hemxxmh
 				) per ON per.id_hemxxmh = a.id
 				WHERE 1
+				AND is_harian_lepas = 0
+				AND is_non_karyawan = 0
 				AND b.tanggal_keluar >= :start_date
 				AND b.tanggal_keluar < :end_date
 	' . $where);
