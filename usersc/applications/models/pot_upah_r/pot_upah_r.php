@@ -52,6 +52,8 @@
 				LEFT JOIN hesxxmh st ON st.id = jb.id_hesxxmh
 
 				WHERE 1
+					AND is_harian_lepas = 0
+					AND is_non_karyawan = 0
 					AND a.tanggal BETWEEN :start_date AND :end_date
 					AND a.is_pot_upah = 1
 				' 

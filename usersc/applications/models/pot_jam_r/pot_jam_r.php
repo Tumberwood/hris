@@ -49,6 +49,8 @@
 				LEFT JOIN heyxxmd sub ON sub.id = jb.id_heyxxmd
 				LEFT JOIN hesxxmh st ON st.id = jb.id_hesxxmh
 				WHERE 1
+					AND is_harian_lepas = 0
+					AND is_non_karyawan = 0
 					AND a.tanggal BETWEEN :start_date AND :end_date
 					AND a.pot_hk > 0
 				' 
