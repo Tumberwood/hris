@@ -53,6 +53,7 @@
 					AND is_non_karyawan = 0
 					AND a.tanggal BETWEEN :start_date AND :end_date
 					AND a.pot_hk > 0
+					AND sub.id <> 4
 				' 
 				);
 	$rs_htsprrd = $qs_htsprrd->fetchAll();
