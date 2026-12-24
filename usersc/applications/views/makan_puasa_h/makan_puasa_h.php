@@ -117,6 +117,25 @@
                         </tfoot>
                     </table>
 				</div>
+				<div class="modal fade" id="modalTanggalPuasa" tabindex="-1" role="dialog" aria-labelledby="modalTanggalPuasaLabel">
+					<div class="modal-dialog modal-lg" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+								<h4 class="modal-title" id="modalTanggalPuasaLabel">Tanggal Penerimaan Uang Puasa</h4>
+							</div>
+							<div class="modal-body">
+								<h3 id="namaPesertaPuasa" class="fw-bold"></h3>
+								<div class="table-responsive">
+									<table class="table table-striped table-bordered" id="tblTanggalPuasa" width="100%">
+										<thead><tr><th>Nama</th><th>Tanggal</th><th>Hari</th><th>Shift</th><th>Departemen</th><th>Divisi</th><th>Jabatan</th><th>Unit Kerja</th></tr></thead>
+										<tbody></tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -137,6 +156,7 @@
         var edtmakan_puasa_d, tblmakan_puasa_d, show_inactive_status_makan_puasa_d = 0, id_makan_puasa_d;
 		// ------------- end of default variable
 		var id_hemxxmh_old = 0;
+		var id_hemxxmh_tanggal_puasa = null;
 		// BEGIN datepicker init
 		$('#periode').datepicker({
 			setDate: new Date(),
@@ -450,6 +470,19 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 						include $abs_us_root.$us_url_root. 'usersc/helpers/button_fn_generate.php'; 
 					?>
 					// END breaking generate button
+					,{
+						text: '<i class="fa fa-calendar"></i> Tanggal Uang Puasa',
+						name: 'btnTanggalPuasa',
+						className: 'btn btn-xs btn-info',
+						action: function() {
+							var peserta = tblmakan_puasa_d.row({ selected: true }).data();
+							if (!peserta) return;
+							$('#namaPesertaPuasa').text(peserta.hemxxmh.nama || '');
+							id_hemxxmh_tanggal_puasa = peserta.makan_puasa_d.id_hemxxmh;
+							$('#modalTanggalPuasa').modal('show');
+							tblTanggalPuasa.ajax.reload();
+						}
+					},
 				],
 				rowCallback: function( row, data, index ) {
 					if ( data.makan_puasa_d.is_active == 0 ) {
@@ -464,6 +497,49 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 					$(api.column(7).footer()).html(total.toLocaleString('en-US', { maximumFractionDigits: 0 }));
 				}
 			} );
+			tblmakan_puasa_d.button('btnTanggalPuasa:name').disable();
+
+			var tblTanggalPuasa = $('#tblTanggalPuasa').DataTable({
+				processing: true,
+				paging: false,
+				searching: false,
+				info: false,
+				ordering: false,
+				ajax: function(data, callback) {
+					if (!id_makan_puasa_h || !id_hemxxmh_tanggal_puasa) {
+						callback({ data: [] });
+						return;
+					}
+					$.ajax({
+						url: '../../models/makan_puasa_h/makan_puasa_h_tanggal.php',
+						type: 'POST',
+						dataType: 'json',
+						data: { id_makan_puasa_h: id_makan_puasa_h, id_hemxxmh: id_hemxxmh_tanggal_puasa },
+						success: function(json) { callback({ data: json.data || [] }); },
+						error: function() { callback({ data: [] }); }
+					});
+				},
+				columns: [
+					{ data: 'nama', render: function(data, type, row) {
+						if (type !== 'display') return data || '';
+						var url = '../dashboard/d_hr_report_presensi.php?id_hemxxmh=' + encodeURIComponent(row.id_hemxxmh) + '&start_date=' + encodeURIComponent(row.tanggal);
+						return '<a href="' + url + '" target="_blank">' + $('<div>').text(data || '').html() + '</a>';
+					} },
+					{ data: 'tanggal', defaultContent: '', render: function(data, type) {
+						if (type !== 'display' || !data) return data || '';
+						return moment(data, 'YYYY-MM-DD').format('DD MMM YYYY');
+					} },
+					{ data: 'hari', defaultContent: '', render: $.fn.dataTable.render.text() },
+					{ data: 'shift', defaultContent: '-', render: $.fn.dataTable.render.text() },
+					{ data: 'departemen', defaultContent: '', render: $.fn.dataTable.render.text() },
+					{ data: 'divisi', defaultContent: '', render: $.fn.dataTable.render.text() },
+					{ data: 'jabatan', defaultContent: '', render: $.fn.dataTable.render.text() },
+					{ data: 'unit_kerja', defaultContent: '', render: $.fn.dataTable.render.text() }
+				]
+			});
+			$('#modalTanggalPuasa').on('shown.bs.modal', function() {
+				tblTanggalPuasa.columns.adjust();
+			});
 
 			tblmakan_puasa_d.on( 'draw', function( e, settings ) { 
 				// atur hak akses
@@ -478,6 +554,7 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 				id_transaksi_d    = id_makan_puasa_d; // dipakai untuk general
 				is_active_d       = data_makan_puasa_d.is_active;
 				id_hemxxmh_old       = data_makan_puasa_d.id_hemxxmh;
+				tblmakan_puasa_d.button('btnTanggalPuasa:name').enable();
 				
 				// atur hak akses
 				CekSelectDetailHD(tblmakan_puasa_h, tblmakan_puasa_d );
@@ -487,6 +564,7 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 				id_makan_puasa_d = '';
 				is_active_d = 0;
 				id_hemxxmh_old = 0;
+				tblmakan_puasa_d.button('btnTanggalPuasa:name').disable();
 				
 				// atur hak akses
 				CekDeselectDetailHD(tblmakan_puasa_h, tblmakan_puasa_d );
