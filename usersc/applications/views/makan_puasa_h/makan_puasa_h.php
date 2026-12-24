@@ -118,7 +118,7 @@
                     </table>
 				</div>
 				<div class="modal fade" id="modalTanggalPuasa" tabindex="-1" role="dialog" aria-labelledby="modalTanggalPuasaLabel">
-					<div class="modal-dialog modal-lg" role="document">
+					<div class="modal-dialog modal-xl" role="document">
 						<div class="modal-content">
 							<div class="modal-header">
 								<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
@@ -500,11 +500,6 @@ var tanggal_awal = edtmakan_puasa_h.field('makan_puasa_h.tanggal_awal').val();
 			tblmakan_puasa_d.button('btnTanggalPuasa:name').disable();
 
 			var tblTanggalPuasa = $('#tblTanggalPuasa').DataTable({
-				processing: true,
-				paging: false,
-				searching: false,
-				info: false,
-				ordering: false,
 				ajax: function(data, callback) {
 					if (!id_makan_puasa_h || !id_hemxxmh_tanggal_puasa) {
 						callback({ data: [] });
