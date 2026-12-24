@@ -54,15 +54,28 @@
 				)
 				SELECT
 					b.id_hemxxmh,
-					IF( YEAR(b.tanggal_masuk) <> YEAR(CURDATE()) AND DATE_ADD(b.tanggal_masuk, INTERVAL 1 YEAR) < CURDATE(), 
-						IF(
-							TIMESTAMPDIFF(MONTH, b.tanggal_masuk, DATE_FORMAT(CURDATE(), "%Y-01-01")) >= 12,
-							12,
-							12 - MONTH(b.tanggal_masuk)
-						),
-						0
-					) 
-					AS saldo,
+					IF(
+					    a.id IN (
+					        SELECT id_hemxxmh
+					        FROM kontrak_pensiun
+					        WHERE is_active = 1
+					    ),
+					    12,
+					    IF(
+					        YEAR(b.tanggal_masuk) <> YEAR(CURDATE())
+					        AND DATE_ADD(b.tanggal_masuk, INTERVAL 1 YEAR) < CURDATE(),
+					        IF(
+					            TIMESTAMPDIFF(
+					                MONTH,
+					                b.tanggal_masuk,
+					                DATE_FORMAT(CURDATE(), "%Y-01-01")
+					            ) >= 12,
+					            12,
+					            12 - MONTH(b.tanggal_masuk)
+					        ),
+					        0
+					    )
+					) AS saldo,
 					CURDATE() AS tanggal,
 					ifnull(c_id,0) AS c_id,
 					"saldo"
@@ -79,11 +92,16 @@
 					WHERE year(rh.tanggal) = YEAR(CURDATE()) AND rh.nama = "saldo"
 					GROUP BY id_hemxxmh
 				) AS c ON c.id_hemxxmh = a.id
-				WHERE
-					b.id_hesxxmh IN (1,5) AND b.id_heyxxmh = 1 AND a.is_active = 1
+				WHERE 1
+					AND a.is_active = 1
+					AND (
+						b.id_hesxxmh IN (1,5) AND b.id_heyxxmh = 1 
+						OR
+						a.id IN (SELECT id_hemxxmh FROM kontrak_pensiun WHERE is_active = 1)
+					)
+					
 				GROUP BY id_hemxxmh
-				HAVING c_id = 0
-				;				
+				HAVING c_id = 0		
 				'
 		);
 
