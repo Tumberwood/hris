@@ -55,7 +55,7 @@
                     WHERE 
                         tanggal = :tanggal AND jb.id_hetxxmh NOT IN (99, 48, 131) AND id_heyxxmd <> 4
                         AND a.is_active = 1
-                        AND NOT LIKE "%MAGANG%"
+                        AND asal_non_karyawan NOT LIKE "%MAGANG%"
                         ;
             ');
 
