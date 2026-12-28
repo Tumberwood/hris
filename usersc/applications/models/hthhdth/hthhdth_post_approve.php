@@ -48,12 +48,14 @@
             ->bind(':tanggal', $rs_hthhdth["tanggal"])
             ->exec('UPDATE htssctd AS a
                     LEFT JOIN hemjbmh AS jb on jb.id_hemxxmh = a.id_hemxxmh
+                    JOIN hemxxmh AS hem ON hem.id = a.id_hemxxmh
                     SET
                         a.is_active = 0,
                         a.keterangan = CONCAT("Public Holiday - ", :keterangan)
                     WHERE 
                         tanggal = :tanggal AND jb.id_hetxxmh NOT IN (99, 48, 131) AND id_heyxxmd <> 4
                         AND a.is_active = 1
+                        AND NOT LIKE "%MAGANG%"
                         ;
             ');
 
